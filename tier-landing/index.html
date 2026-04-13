@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Me — Tier Comparison</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Surface Hierarchy */
+            --surface: #0b1326;
+            --surface-container-lowest: #060e20;
+            --surface-container-low: #0d1628;
+            --surface-container: #171f33;
+            --surface-container-high: #232b42;
+            --surface-container-highest: #2d3449;
+            --surface-bright: #31394d;
+            
+            /* Primary - Cosmic Intelligence */
+            --primary: #bbc3ff;
+            --primary-container: #001d92;
+            --on-primary: #0a0f1e;
+            --on-primary-container: #dde4ff;
+            
+            /* Secondary */
+            --secondary: #89d4e8;
+            --secondary-container: #004d5c;
+            --on-secondary: #003843;
+            
+            /* Tertiary - AI Highlights */
+            --tertiary: #d4b8ff;
+            --tertiary-container: #4a2575;
+            --on-tertiary: #2d1347;
+            
+            /* Text */
+            --on-surface: #dae2fd;
+            --on-surface-variant: #c6c5d4;
+            --on-surface-container: #e4e6f0;
+            
+            /* Outline */
+            --outline: #454a5e;
+            --outline-variant: rgba(197, 197, 212, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--surface);
+            color: var(--on-surface);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .display-lg {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--tertiary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline-lg {
+            font-size: 2rem;
+            color: var(--on-surface);
+        }
+
+        .headline-md {
+            font-size: 1.5rem;
+            color: var(--on-surface);
+        }
+
+        .title-lg {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .label-sm {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .header {
+            padding: 4rem 0 3rem;
+            text-align: center;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--tertiary-container), var(--primary-container));
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--on-surface);
+            margin-bottom: 1.5rem;
+        }
+
+        .header-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .header p {
+            color: var(--on-surface-variant);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-size: 1.125rem;
+        }
+
+        /* Tier Grid */
+        .tier-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 2rem 0 4rem;
+        }
+
+        /* Tier Cards */
+        .tier-card {
+            background: var(--surface-container);
+            border-radius: 1rem;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .tier-card.base {
+            background: linear-gradient(180deg, var(--surface-container) 0%, var(--surface-container-low) 100%);
+        }
+
+        .tier-card.gold {
+            background: linear-gradient(180deg, var(--surface-container-high) 0%, var(--surface-container) 100%);
+            border: 1px solid rgba(187, 195, 255, 0.1);
+        }
+
+        .tier-card.platinum {
+            background: linear-gradient(180deg, var(--surface-container-highest) 0%, var(--surface-container-high) 100%);
+            border: 1px solid rgba(187, 195, 255, 0.2);
+        }
+
+        .tier-card.platinum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--tertiary), var(--secondary));
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        /* Tier Header */
+        .tier-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+
+        .tier-card.base .tier-badge {
+            background: var(--surface-container-high);
+            color: var(--on-surface-variant);
+        }
+
+        .tier-card.gold .tier-badge {
+            background: linear-gradient(135deg, #b8860b, #d4af37);
+            color: #1a1a1a;
+        }
+
+        .tier-card.platinum .tier-badge {
+            background: linear-gradient(135deg, var(--primary-container), var(--tertiary-container));
+            color: var(--primary);
+        }
+
+        .tier-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-description {
+            color: var(--on-surface-variant);
+            font-size: 0.9rem;
+            min-height: 2.8em;
+        }
+
+        /* Pricing */
+        .tier-pricing {
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--outline-variant);
+            border-bottom: 1px solid var(--outline-variant);
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--on-surface);
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--on-surface-variant);
+        }
+
+        .tier-card.platinum .price {
+            background: linear-gradient(135deg, var(--primary), var(--tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-note {
+            font-size: 0.8rem;
+            color: var(--on-surface-variant);
+            margin-top: 0.25rem;
+        }
+
+        /* Features List */
+        .features-section {
+            flex: 1;
+        }
+
+        .features-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--on-surface-variant);
+            margin-bottom: 1rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+            color: var(--on-surface);
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        .feature-item.included .feature-icon {
+            background: rgba(137, 212, 232, 0.15);
+            color: var(--secondary);
+        }
+
+        .feature-item.cosmic .feature-icon {
+            background: rgba(187, 195, 255, 0.15);
+            color: var(--primary);
+        }
+
+        .feature-item.premium .feature-icon {
+            background: rgba(212, 184, 255, 0.15);
+            color: var(--tertiary);
+        }
+
+        /* Upgrade CTA */
+        .tier-cta {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Manrope', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .cta-button.primary {
+            background: var(--primary);
+            color: var(--on-primary);
+            border: none;
+        }
+
+        .cta-button.primary:hover {
+            background: #c9d0ff;
+            box-shadow: 0 0 20px rgba(187, 195, 255, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: var(--surface-container-highest);
+            color: var(--on-surface);
+            border: 1px solid var(--outline-variant);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--surface-bright);
+            border-color: var(--primary);
+        }
+
+        .cta-button.cosmic {
+            background: linear-gradient(135deg, var(--primary-container), var(--tertiary-container));
+            color: var(--primary);
+            border: none;
+        }
+
+        .cta-button.cosmic:hover {
+            box-shadow: 0 0 30px rgba(187, 195, 255, 0.2);
+        }
+
+        .upgrade-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+        }
+
+        .upgrade-link a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .upgrade-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* COSMIC Badge */
+        .cosmic-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.3rem 0.6rem;
+            background: rgba(187, 195, 255, 0.1);
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--primary);
+            margin-left: 0.5rem;
+        }
+
+        /* Comparison Table Section */
+        .comparison-section {
+            padding: 4rem 0;
+        }
+
+        .comparison-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        .comparison-table th {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table th:first-child {
+            text-align: left;
+        }
+
+        .comparison-table td:first-child {
+            color: var(--on-surface);
+            font-weight: 500;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .cross-icon {
+            color: var(--on-surface-variant);
+            opacity: 0.3;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--outline-variant);
+        }
+
+        .footer p {
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .tier-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .display-lg {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .header {
+                padding: 2rem 0;
+            }
+
+            .tier-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">POWERED BY COSMIC</div>
+            <h1 class="display-lg">Rate Me</h1>
+            <p>The trust + performance intelligence layer for revenue teams. Choose the tier that fits your organization's needs.</p>
+        </header>
+
+        <!-- Tier Cards -->
+        <div class="tier-grid">
+            <!-- BASE TIER -->
+            <div class="tier-card base">
+                <div class="tier-header">
+                    <span class="tier-badge">Entry</span>
+                    <h2 class="tier-name">Base</h2>
+                    <p class="tier-description">Fast to deploy, lower friction. Perfect for SMBs and pilot programs.</p>
+                </div>
+                
+                <div class="tier-pricing">
+                    <div class="price">$29<span>/user/mo</span></div>
+                    <p class="price-note">Billed annually. Minimum 5 users.</p>
+                </div>
+
+                <div class="features-section">
+                    <h4 class="features-title">Included Features</h4>
+                    <ul class="feature-list">
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            VOC 10-question set
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Basic CRM connectors
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Rep profile pages
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Simple scorecards
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Trend tracking
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Manager dashboard
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Rep dashboard
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Basic benchmarking
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tier-cta">
+                    <a href="#" class="cta-button primary">Start Free Trial</a>
+                    <p class="upgrade-link">Need more? <a href="#gold">Upgrade to Gold →</a></p>
+                </div>
+            </div>
+
+            <!-- GOLD TIER -->
+            <div class="tier-card gold">
+                <div class="tier-header">
+                    <span class="tier-badge">Growth</span>
+                    <h2 class="tier-name">Gold</h2>
+                    <p class="tier-description">The serious operating layer for growth-stage and mid-market teams.</p>
+                </div>
+                
+                <div class="tier-pricing">
+                    <div class="price">$79<span>/user/mo</span></div>
+                    <p class="price-note">Billed annually. Minimum 10 users.</p>
+                </div>
+
+                <div class="features-section">
+                    <h4 class="features-title">Everything in Base, Plus</h4>
+                    <ul class="feature-list">
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Richer CRM integration
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Deeper VOC analysis
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Financial overlays
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Coaching recommendations
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Manager effectiveness analysis
+                        </li>
+                        <li class="feature-item included">
+                            <span class="feature-icon">✓</span>
+                            Segment/team benchmarking
+                        </li>
+                        <li class="feature-item cosmic">
+                            <span class="feature-icon">◈</span>
+                            Higher-confidence COSMIC scoring
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tier-cta">
+                    <a href="#" class="cta-button cosmic">Start Free Trial</a>
+                    <p class="upgrade-link">Need enterprise power? <a href="#platinum">Upgrade to Platinum →</a></p>
+                </div>
+            </div>
+
+            <!-- PLATINUM TIER -->
+            <div class="tier-card platinum">
+                <div class="tier-header">
+                    <span class="tier-badge">Enterprise</span>
+                    <h2 class="tier-name">Platinum</h2>
+                    <p class="tier-description">The flagship enterprise product with live intelligence and executive reporting.</p>
+                </div>
+                
+                <div class="tier-pricing">
+                    <div class="price">$149<span>/user/mo</span></div>
+                    <p class="price-note">Custom pricing available. Contact sales.</p>
+                </div>
+
+                <div class="features-section">
+                    <h4 class="features-title">Everything in Gold, Plus</h4>
+                    <ul class="feature-list">
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Live session analysis
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Transcript-level scoring
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Real-time signal extraction
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Advanced coaching alerts
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Organizational risk detection
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Causal + temporal intelligence
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Executive reporting
+                        </li>
+                        <li class="feature-item premium">
+                            <span class="feature-icon">★</span>
+                            Premium compliance & controls
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tier-cta">
+                    <a href="#" class="cta-button cosmic">Contact Sales</a>
+                    <p class="upgrade-link">Add modules: <a href="#">Recruiter</a> · <a href="#">HR</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <section class="comparison-section">
+            <div class="comparison-title">
+                <h2 class="headline-lg">Feature Comparison</h2>
+                <p style="color: var(--on-surface-variant); margin-top: 0.5rem;">Detailed breakdown of what's included in each tier</p>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Base</th>
+                        <th>Gold</th>
+                        <th>Platinum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>VOC 10-Question Set</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Basic CRM Connectors</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Richer CRM Integration</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Rep Profile Pages</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Simple Scorecards</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Trend Tracking</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Manager Dashboard</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Rep Dashboard</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Basic Benchmarking</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Segment/Team Benchmarking</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Deeper VOC Analysis</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Financial Overlays / Business Outcomes</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Coaching Recommendations</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Manager Effectiveness Analysis</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>COSMIC Scoring (Higher Confidence)</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Live Session Analysis</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Transcript-Level Scoring</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Real-Time Signal Extraction</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Advanced Coaching Alerts</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Organizational Risk Detection</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Causal + Temporal Intelligence</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Executive Reporting</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td>Premium Compliance & Controls</td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="cross-icon">—</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Rate Me — Powered by COSMIC. The Trust + Performance Intelligence Layer for Revenue Teams.</p>
+        </footer>
+    </div>
+</body>
+</html>

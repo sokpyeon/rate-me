@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rate Me — RevOps Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"surface-container-highest": "#2d3449",
+"on-surface-variant": "#c6c5d4",
+"on-primary": "#001d93",
+"tertiary": "#cdc1e5",
+"secondary-fixed": "#cde5ff",
+"on-tertiary": "#342c49",
+"surface-container-lowest": "#060e20",
+"surface-tint": "#bbc3ff",
+"primary-fixed": "#dee0ff",
+"background": "#0b1326",
+"surface-variant": "#2d3449",
+"primary-container": "#001d92",
+"surface-container": "#171f33",
+"error": "#ffb4ab",
+"surface-container-low": "#131b2e",
+"on-surface": "#dae2fd",
+"secondary": "#94ccff",
+"primary": "#bbc3ff",
+"surface": "#0b1326",
+"on-error": "#690005",
+"outline": "#908f9d"
+},
+fontFamily: { headline: ["Manrope"], body: ["Inter"] }
+}
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.glass-panel { background: rgba(49, 57, 77, 0.6); backdrop-filter: blur(12px); }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+<!-- Header -->
+<header class="bg-surface-container border-b border-white/5">
+<div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-xl font-black text-on-surface tracking-tight font-headline">Rate Me</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs text-primary font-medium">EXECUTIVE VIEW</span>
+</div>
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-8">
+<!-- Org Health Overview -->
+<div class="grid grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container rounded-xl p-4">
+<p class="text-xs text-on-surface-variant mb-1">Org Score</p>
+<p class="text-2xl font-headline font-extrabold text-secondary">8.4</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4">
+<p class="text-xs text-on-surface-variant mb-1">Active Reps</p>
+<p class="text-2xl font-headline font-extrabold">47</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4">
+<p class="text-xs text-on-surface-variant mb-1">At Risk</p>
+<p class="text-2xl font-headline font-extrabold text-error">3</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4">
+<p class="text-xs text-on-surface-variant mb-1">Rising Stars</p>
+<p class="text-2xl font-headline font-extrabold text-secondary">8</p>
+</div>
+</div>
+
+<!-- Score by Region -->
+<div class="bg-surface-container rounded-xl p-6 mb-8">
+<h3 class="font-headline font-bold mb-4">Score by Region</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>West</span>
+<span class="text-secondary font-bold">8.9</span>
+</div>
+<div class="h-3 bg-surface-container-low rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 89%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>East</span>
+<span class="text-secondary font-bold">8.4</span>
+</div>
+<div class="h-3 bg-surface-container-low rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>Central</span>
+<span class="text-tertiary font-bold">7.8</span>
+</div>
+<div class="h-3 bg-surface-container-low rounded-full">
+<div class="h-full bg-tertiary rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>South</span>
+<span class="text-secondary font-bold">8.1</span>
+</div>
+<div class="h-3 bg-surface-container-low rounded-full">
+<div class="h-full bg-secondary rounded-full" style="width: 81%"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Score by Manager -->
+<div class="bg-surface-container rounded-xl p-6 mb-8">
+<h3 class="font-headline font-bold mb-4">Score by Manager</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+<thead>
+<tr class="text-left text-on-surface-variant">
+<th class="pb-2">Manager</th>
+<th class="pb-2">Team Score</th>
+<th class="pb-2">Reps</th>
+<th class="pb-2">At Risk</th>
+<th class="pb-2">Retention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-t border-white/5">
+<td class="py-3">Sarah Mitchell</td>
+<td class="text-secondary font-bold">9.1</td>
+<td>12</td>
+<td>0</td>
+<td class="text-secondary">98%</td>
+</tr>
+<tr class="border-t border-white/5">
+<td class="py-3">James Chen</td>
+<td class="text-secondary font-bold">8.7</td>
+<td>10</td>
+<td>1</td>
+<td class="text-secondary">94%</td>
+</tr>
+<tr class="border-t border-white/5">
+<td class="py-3">Maria Santos</td>
+<td class="text-tertiary font-bold">7.9</td>
+<td>11</td>
+<td>1</td>
+<td class="text-tertiary">89%</td>
+</tr>
+<tr class="border-t border-white/5">
+<td class="py-3">David Kim</td>
+<td class="text-tertiary font-bold">7.6</td>
+<td>14</td>
+<td>1</td>
+<td class="text-tertiary">87%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- Pipeline / VOC Relationship -->
+<div class="grid grid-cols-2 gap-6 mb-8">
+<div class="bg-surface-container rounded-xl p-6">
+<h3 class="font-headline font-bold mb-4">Pipeline Velocity</h3>
+<div class="space-y-3">
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">Deal Size</span>
+<span class="text-sm font-bold">$142K avg</span>
+</div>
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">Cycle Time</span>
+<span class="text-sm font-bold">34 days</span>
+</div>
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">Win Rate</span>
+<span class="text-sm font-bold text-secondary">34%</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6">
+<h3 class="font-headline font-bold mb-4">VOC Correlation</h3>
+<div class="space-y-3">
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">High VOC → Close</span>
+<span class="text-sm font-bold text-secondary">78%</span>
+</div>
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">Med VOC → Close</span>
+<span class="text-sm font-bold">52%</span>
+</div>
+<div class="flex justify-between">
+<span class="text-sm text-on-surface-variant">Low VOC → Close</span>
+<span class="text-sm font-bold text-error">23%</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Benchmark Position -->
+<div class="glass-panel rounded-2xl p-6 border border-white/5">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary text-2xl">leaderboard</span>
+<div>
+<h3 class="font-headline font-bold">Benchmark Position</h3>
+<p class="text-xs text-on-surface-variant">vs Industry</p>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 text-center">
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="text-xs text-on-surface-variant">Team Score</p>
+<p class="text-lg font-bold text-secondary">82nd</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="text-xs text-on-surface-variant">Retention</p>
+<p class="text-lg font-bold">76th</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="text-xs text-on-surface-variant">Coaching</p>
+<p class="text-lg font-bold text-secondary">91st</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3">
+<p class="text-xs text-on-surface-variant">Integrity</p>
+<p class="text-lg font-bold text-secondary">94th</p>
+</div>
+</div>
+</div>
+</main>
+
+<!-- Sidebar (Desktop) -->
+<aside class="fixed right-0 top-16 bottom-0 w-64 bg-surface-container border-l border-white/5 p-4 hidden lg:block">
+<div class="space-y-4">
+<div class="text-xs text-on-surface-variant uppercase tracking-widest">Quick Filters</div>
+<div class="space-y-2">
+<button class="w-full text-left px-3 py-2 rounded-lg bg-surface-container-low text-sm hover:bg-surface-container-highest transition-colors">All Reps</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-sm text-on-surface-variant">At Risk</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-sm text-on-surface-variant">Rising Stars</button>
+<button class="w-full text-left px-3 py-2 rounded-lg hover:bg-surface-container-low text-sm text-on-surface-variant">New This Quarter</button>
+</div>
+</div>
+</aside>
+</body>
+</html>

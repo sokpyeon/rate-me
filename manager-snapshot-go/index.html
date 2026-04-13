@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Manager Snapshot — Rate Me Go</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#c6c5d4",
+            "on-primary": "#001d93",
+            "tertiary": "#cdc1e5",
+            "secondary-fixed": "#cde5ff",
+            "on-tertiary": "#342c49",
+            "surface-container-lowest": "#060e20",
+            "surface-tint": "#bbc3ff",
+            "tertiary-fixed": "#eaddff",
+            "on-primary-container": "#7d8fff",
+            "outline-variant": "#454652",
+            "on-primary-fixed-variant": "#002ccd",
+            "surface": "#0b1326",
+            "inverse-on-surface": "#283044",
+            "secondary": "#94ccff",
+            "on-surface": "#dae2fd",
+            "surface-dim": "#0b1326",
+            "on-secondary-fixed-variant": "#004b74",
+            "on-secondary-fixed": "#001d32",
+            "inverse-surface": "#dae2fd",
+            "on-background": "#dae2fd",
+            "primary-fixed": "#dee0ff",
+            "secondary-container": "#0375b2",
+            "on-primary-fixed": "#000f5d",
+            "error-container": "#93000a",
+            "background": "#0b1326",
+            "surface-variant": "#2d3449",
+            "on-secondary-container": "#eef5ff",
+            "on-tertiary-fixed-variant": "#4b4260",
+            "primary-container": "#001d92",
+            "surface-container": "#171f33",
+            "tertiary-fixed-dim": "#cdc1e5",
+            "error": "#ffb4ab",
+            "surface-container-low": "#131b2e",
+            "on-error-container": "#ffdad6",
+            "on-secondary": "#003352",
+            "primary": "#bbc3ff",
+            "tertiary-container": "#342b48",
+            "primary-fixed-dim": "#bbc3ff",
+            "surface-bright": "#31394d",
+            "on-tertiary-fixed": "#1f1732",
+            "inverse-primary": "#2848ee",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#94ccff",
+            "outline": "#908f9d",
+            "on-tertiary-container": "#9e92b5",
+            "surface-container-high": "#222a3d"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(49, 57, 77, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+  <style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+  <!-- Top Navigation Bar -->
+  <nav class="bg-[#0b1326] text-[#bbc3ff] font-manrope tracking-tight font-bold docked full-width top-0 z-40 fixed">
+    <div class="flex justify-between items-center w-full px-6 h-16 bg-[#171f33]">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-black text-[#dae2fd]">Rate Me</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="material-symbols-outlined text-[#bbc3ff] hover:bg-[#2d3449] transition-colors p-2 rounded-lg cursor-pointer">notifications</span>
+        <div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+          <img alt="Executive User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI5P4XkQL0IIRVsv2Zg_g8b4NiaQUC0LrqWwo_9gse0Q0Kdo11-YLdiWcSmQ-cX9x5fAdnhshPsVfsns9upY5_MMQ08empOeQlmgosAxjFz_jkeFwv3tdydv_uVfxvDoeutx-Ax2Hr85ut0enYK-TTUGjVxg3mlEKm6YSjstPXRvyXi1I32OWUei13ytPOcAhlL4nTx0kLyS9L99IZyWNqnyzuydhkLIwIF6gam2hL_5UfubC-_tmVP-bQNO2HHfB_81NHgB6MH4U"/>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="pt-20 pb-28 px-4 max-w-lg mx-auto">
+    <!-- Search & Command Header -->
+    <header class="mb-8 mt-4">
+      <h1 class="text-3xl font-headline font-extrabold tracking-tight mb-2">Manager Snapshot</h1>
+      <p class="text-on-surface-variant text-sm mb-6">Real-time intelligence for representative performance.</p>
+      <div class="relative group">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary/60">search</span>
+        <input class="w-full bg-surface-container-lowest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-outline focus:ring-1 focus:ring-primary transition-all" placeholder="Search representative..." type="text"/>
+      </div>
+    </header>
+    
+    <!-- Critical Alerts Feed Section -->
+    <section class="mb-10">
+      <div class="flex justify-between items-end mb-4">
+        <h2 class="text-lg font-headline font-bold">Critical Alerts</h2>
+        <span class="text-primary text-xs font-bold uppercase tracking-widest">3 New</span>
+      </div>
+      <div class="space-y-3">
+        <!-- Alert Card: Score Drop -->
+        <div class="bg-surface-container-low p-4 rounded-xl relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+          <div class="flex items-start gap-4">
+            <div class="bg-error/10 p-2 rounded-lg">
+              <span class="material-symbols-outlined text-error">trending_down</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <p class="font-bold text-sm">Score Drop: Alex Rivera</p>
+                <span class="text-[10px] text-outline">2m ago</span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1">CSAT plummeted to 64% in the last 4 hours.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Alert Card: Coaching Needed -->
+        <div class="bg-surface-container-low p-4 rounded-xl relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+          <div class="flex items-start gap-4">
+            <div class="bg-secondary/10 p-2 rounded-lg">
+              <span class="material-symbols-outlined text-secondary">psychology</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <p class="font-bold text-sm">Coaching Recommended</p>
+                <span class="text-[10px] text-outline">1h ago</span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1">Jordan Smith missed key integrity markers on 3 calls.</p>
+              <div class="mt-3 flex items-center gap-2">
+                <span class="inline-flex items-center rounded-full bg-tertiary-container px-2 py-0.5 text-[10px] font-medium text-on-tertiary-container">
+                  COSMIC INSIGHT
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Alert Card: Integrity Flag -->
+        <div class="bg-surface-container-low p-4 rounded-xl relative overflow-hidden">
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+          <div class="flex items-start gap-4">
+            <div class="bg-tertiary/10 p-2 rounded-lg">
+              <span class="material-symbols-outlined text-tertiary">gavel</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex justify-between items-start">
+                <p class="font-bold text-sm">Integrity Flag: Sarah Jenkins</p>
+                <span class="text-[10px] text-outline">3h ago</span>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1">Potential non-compliance detected in disclosure script.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Representative Performance Grid -->
+    <section class="mb-10">
+      <h2 class="text-lg font-headline font-bold mb-4">Representative Rankings</h2>
+      <div class="grid grid-cols-2 gap-4">
+        <!-- Top Performer -->
+        <div class="bg-surface-container rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-secondary tracking-widest uppercase">Top Tier</span>
+            <span class="material-symbols-outlined text-secondary text-sm">verified</span>
+          </div>
+          <div>
+            <p class="font-bold text-base truncate">Marcus Chen</p>
+            <p class="text-[22px] font-headline font-extrabold text-on-surface">9.8</p>
+          </div>
+          <!-- Mini Sparkline -->
+          <div class="h-8 w-full bg-gradient-to-r from-secondary/5 via-secondary/20 to-secondary/5 rounded relative flex items-end">
+            <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+              <path d="M0,35 Q10,32 20,38 T40,25 T60,15 T80,20 T100,5" fill="none" stroke="#94ccff" stroke-width="2"></path>
+            </svg>
+          </div>
+          <p class="text-[10px] text-on-surface-variant">+4% this week</p>
+        </div>
+        
+        <!-- At Risk Performer -->
+        <div class="bg-surface-container rounded-xl p-4 flex flex-col gap-3">
+          <div class="flex justify-between items-center">
+            <span class="text-[10px] font-bold text-error tracking-widest uppercase">At Risk</span>
+            <span class="material-symbols-outlined text-error text-sm">warning</span>
+          </div>
+          <div>
+            <p class="font-bold text-base truncate">Liam Foster</p>
+            <p class="text-[22px] font-headline font-extrabold text-on-surface">6.2</p>
+          </div>
+          <!-- Mini Sparkline -->
+          <div class="h-8 w-full bg-gradient-to-r from-error/5 via-error/20 to-error/5 rounded relative flex items-end">
+            <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+              <path d="M0,10 Q15,15 30,25 T50,35 T70,38 T90,32 T100,39" fill="none" stroke="#ffb4ab" stroke-width="2"></path>
+            </svg>
+          </div>
+          <p class="text-[10px] text-on-surface-variant">-12% this week</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- COSMIC Analysis Panel -->
+    <section class="glass-panel rounded-2xl p-6 border border-white/5">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-lg shadow-primary/20">
+          <span class="material-symbols-outlined text-on-primary text-xl">auto_awesome</span>
+        </div>
+        <div>
+          <h3 class="font-headline font-bold text-on-surface">Cosmic Analysis</h3>
+          <p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Sovereign Intelligence Engine</p>
+        </div>
+      </div>
+      <p class="text-sm leading-relaxed text-on-surface-variant mb-4 italic">
+        "Systemic improvement detected across the Southeast Region. Integrity compliance is at an all-time high of 99.2%."
+      </p>
+      <div class="flex gap-2">
+        <span class="inline-flex items-center rounded-full bg-surface-container-highest px-3 py-1 text-[10px] font-semibold text-on-surface-variant border border-white/5">
+          Confidence: 97%
+        </span>
+        <span class="inline-flex items-center rounded-full bg-surface-container-highest px-3 py-1 text-[10px] font-semibold text-on-surface-variant border border-white/5">
+          Data Verified
+        </span>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Bottom Navigation Bar -->
+  <nav class="bg-[#0b1326]/90 backdrop-blur-xl border-t border-[#bbc3ff]/15 fixed bottom-0 left-0 w-full z-50 rounded-t-2xl shadow-[0_-8px_24px_rgba(0,0,0,0.4)] md:hidden">
+    <div class="flex justify-around items-center px-4 pb-6 pt-3">
+      <div class="flex flex-col items-center justify-center text-[#c6c5d4] active:bg-[#171f33] transition-all duration-100 scale-90">
+        <span class="material-symbols-outlined mb-1">camera</span>
+        <span class="font-inter text-[10px] font-medium">Capture</span>
+      </div>
+      <div class="flex flex-col items-center justify-center bg-[#001d92] text-[#dae2fd] rounded-xl px-4 py-1 transition-all duration-100 scale-90">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+        <span class="font-inter text-[10px] font-medium">Dashboard</span>
+      </div>
+      <div class="flex flex-col items-center justify-center text-[#c6c5d4] active:bg-[#171f33] transition-all duration-100 scale-90">
+        <span class="material-symbols-outlined mb-1">search</span>
+        <span class="font-inter text-[10px] font-medium">Search</span>
+      </div>
+      <div class="flex flex-col items-center justify-center text-[#c6c5d4] active:bg-[#171f33] transition-all duration-100 scale-90">
+        <span class="material-symbols-outlined mb-1">notifications</span>
+        <span class="font-inter text-[10px] font-medium">Alerts</span>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

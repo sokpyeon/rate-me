@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+    <title>VOC Capture Go | Rate Me</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#c6c5d4",
+                        "on-primary": "#001d93",
+                        "tertiary": "#cdc1e5",
+                        "secondary-fixed": "#cde5ff",
+                        "on-tertiary": "#342c49",
+                        "surface-container-lowest": "#060e20",
+                        "surface-tint": "#bbc3ff",
+                        "tertiary-fixed": "#eaddff",
+                        "on-primary-container": "#7d8fff",
+                        "outline-variant": "#454652",
+                        "on-primary-fixed-variant": "#002ccd",
+                        "surface": "#0b1326",
+                        "inverse-on-surface": "#283044",
+                        "secondary": "#94ccff",
+                        "on-surface": "#dae2fd",
+                        "surface-dim": "#0b1326",
+                        "on-secondary-fixed-variant": "#004b74",
+                        "on-secondary-fixed": "#001d32",
+                        "inverse-surface": "#dae2fd",
+                        "on-background": "#dae2fd",
+                        "primary-fixed": "#dee0ff",
+                        "secondary-container": "#0375b2",
+                        "on-primary-fixed": "#000f5d",
+                        "error-container": "#93000a",
+                        "background": "#0b1326",
+                        "surface-variant": "#2d3449",
+                        "on-secondary-container": "#eef5ff",
+                        "on-tertiary-fixed-variant": "#4b4260",
+                        "primary-container": "#001d92",
+                        "surface-container": "#171f33",
+                        "tertiary-fixed-dim": "#cdc1e5",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#131b2e",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#003352",
+                        "primary": "#bbc3ff",
+                        "tertiary-container": "#342b48",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed": "#1f1732",
+                        "inverse-primary": "#2848ee",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#94ccff",
+                        "outline": "#908f9d",
+                        "on-tertiary-container": "#9e92b5",
+                        "surface-container-high": "#222a3d"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            min-height: 100dvh;
+            overscroll-behavior: none;
+        }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .cosmic-gradient {
+            background: linear-gradient(135deg, #bbc3ff 0%, #001d92 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #171f33;
+            border-radius: 10px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #bbc3ff;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -9px;
+            box-shadow: 0 0 10px rgba(187, 195, 255, 0.4);
+        }
+        .tag-selected {
+            background: rgba(187, 195, 255, 0.15);
+            border-color: #bbc3ff !important;
+            color: #bbc3ff;
+        }
+        .tag-selected-error {
+            background: rgba(255, 180, 171, 0.15);
+            border-color: #ffb4ab !important;
+            color: #ffb4ab;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+    <!-- Top Bar -->
+    <header class="bg-[#0b1326] flex justify-between items-center w-full px-4 h-14 sticky top-0 z-50 border-b border-outline-variant/15">
+        <div class="flex items-center gap-2">
+            <span class="text-lg font-black text-[#dae2fd] font-manrope tracking-tight">Rate Me</span>
+            <span class="text-[10px] font-bold text-primary uppercase tracking-widest">GO</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[#bbc3ff] cursor-pointer p-2 rounded-lg">notifications</span>
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">RM</div>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-6">
+        <!-- Rep Lookup -->
+        <div class="mb-6">
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">person_search</span>
+                <input class="w-full bg-surface-container-lowest border-none rounded-xl py-3 pl-10 pr-4 text-sm text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary" placeholder="Search rep or company..." type="text" id="repSearch"/>
+            </div>
+        </div>
+
+        <!-- Capture Header -->
+        <section class="mb-6">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="px-2 py-1 rounded-full bg-tertiary-container text-on-tertiary-fixed text-[9px] font-bold tracking-widest uppercase flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    VOC Capture
+                </div>
+            </div>
+            <h1 class="text-2xl font-manrope font-extrabold tracking-tight text-on-surface">
+                Field Intelligence
+            </h1>
+            <p class="text-on-surface-variant text-sm mt-1">Log your interaction with precision.</p>
+        </section>
+
+        <!-- Metrics Sliders -->
+        <div class="bg-surface-container-low rounded-2xl p-5 mb-6">
+            <h3 class="text-xs font-bold tracking-wider text-primary mb-5 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">analytics</span>
+                CORE ATTRIBUTES
+            </h3>
+            
+            <div class="space-y-6">
+                <!-- Rating 1 -->
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="text-sm font-manrope font-semibold text-on-surface">Product Sentiment</label>
+                        <span class="text-primary font-bold text-lg" id="sentimentValue">4.2</span>
+                    </div>
+                    <input max="5" min="1" step="0.1" type="range" value="4.2" id="sentimentSlider" class="w-full"/>
+                    <div class="flex justify-between text-[8px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">
+                        <span>Detractor</span>
+                        <span>Neutral</span>
+                        <span>Promoter</span>
+                    </div>
+                </div>
+
+                <!-- Rating 2 -->
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="text-sm font-manrope font-semibold text-on-surface">Value Perception</label>
+                        <span class="text-primary font-bold text-lg" id="valueValue">3.8</span>
+                    </div>
+                    <input max="5" min="1" step="0.1" type="range" value="3.8" id="valueSlider" class="w-full"/>
+                    <div class="flex justify-between text-[8px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">
+                        <span>Low Value</span>
+                        <span>Fair</span>
+                        <span>Premium</span>
+                    </div>
+                </div>
+
+                <!-- Rating 3 -->
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="text-sm font-manrope font-semibold text-on-surface">Ease of Adoption</label>
+                        <span class="text-primary font-bold text-lg" id="easeValue">4.5</span>
+                    </div>
+                    <input max="5" min="1" step="0.1" type="range" value="4.5" id="easeSlider" class="w-full"/>
+                    <div class="flex justify-between text-[8px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">
+                        <span>Complex</span>
+                        <span>Moderate</span>
+                        <span>Frictionless</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Field Notes -->
+        <div class="bg-surface-container-highest rounded-2xl p-5 mb-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-3 opacity-20">
+                <span class="material-symbols-outlined text-primary text-5xl">mic</span>
+            </div>
+            <h3 class="text-xs font-bold tracking-wider text-primary mb-3 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">record_voice_over</span>
+                FIELD NOTES
+            </h3>
+            <textarea class="w-full bg-surface-container-lowest/50 border-none rounded-xl p-3 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-primary h-24 resize-none text-sm" placeholder="Tap to record observations..." id="fieldNotes"></textarea>
+            <div class="mt-3 flex justify-between items-center">
+                <button class="flex items-center gap-1 text-xs font-bold text-primary hover:text-on-surface transition-colors" id="voiceBtn">
+                    <span class="material-symbols-outlined text-sm">settings_voice</span>
+                    Voice Active
+                </button>
+                <span class="text-[9px] text-on-surface-variant font-medium" id="charCount">0/2000</span>
+            </div>
+        </div>
+
+        <!-- Strengths Tags -->
+        <div class="bg-surface-container-low rounded-2xl p-5 mb-4">
+            <h3 class="text-xs font-bold tracking-wider text-primary mb-4">STRENGTHS</h3>
+            <div class="flex flex-wrap gap-2" id="strengthsTags">
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn" data-tag="scalability">Scalability</button>
+                <button class="px-3 py-2 rounded-full border-2 border-primary bg-primary/10 text-xs font-bold text-primary tag-btn tag-selected" data-tag="ui-clarity">UI Clarity</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn" data-tag="speed">Speed</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn" data-tag="security">Security</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn" data-tag="ecosystem">Ecosystem</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn" data-tag="support">Support</button>
+            </div>
+        </div>
+
+        <!-- Objections Tags -->
+        <div class="bg-surface-container-low rounded-2xl p-5 mb-6">
+            <h3 class="text-xs font-bold tracking-wider text-error mb-4">OBJECTIONS</h3>
+            <div class="flex flex-wrap gap-2" id="objectionsTags">
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn-error" data-tag="pricing">Pricing</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn-error" data-tag="latency">Latency</button>
+                <button class="px-3 py-2 rounded-full border-2 border-error bg-error/10 text-xs font-bold text-error tag-btn-error tag-selected-error" data-tag="integration">Integration</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn-error" data-tag="complexity">Complexity</button>
+                <button class="px-3 py-2 rounded-full border border-outline-variant text-xs font-medium transition-all tag-btn-error" data-tag="training">Training</button>
+            </div>
+        </div>
+
+        <!-- Identity Shield -->
+        <div class="bg-[#171f33] border border-primary/10 rounded-xl p-4 flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">security</span>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-on-surface">Meteor Protocol Active</p>
+                <p class="text-[9px] text-on-surface-variant leading-tight">Zero-knowledge encryption engaged</p>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="w-full cosmic-gradient text-on-primary py-4 rounded-xl font-manrope font-extrabold text-base tracking-tight flex items-center justify-center gap-2 shadow-xl hover:scale-[1.02] active:scale-95 transition-all mb-6" id="submitBtn">
+            <span>Submit Intelligence</span>
+            <span class="material-symbols-outlined text-lg">send</span>
+        </button>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-5 pt-2 bg-[#0b1326]/95 backdrop-blur-xl border-t border-[#bbc3ff]/15 z-50 rounded-t-2xl">
+        <div class="flex flex-col items-center justify-center text-[#bbc3ff] py-1 px-3">
+            <span class="material-symbols-outlined text-xl">mic</span>
+            <span class="font-inter text-[9px] font-medium">Capture</span>
+        </div>
+        <div class="flex flex-col items-center justify-center text-[#c6c5d4] py-1 px-3">
+            <span class="material-symbols-outlined text-xl">person</span>
+            <span class="font-inter text-[9px] font-medium">Profile</span>
+        </div>
+        <div class="flex flex-col items-center justify-center text-[#c6c5d4] py-1 px-3">
+            <span class="material-symbols-outlined text-xl">insights</span>
+            <span class="font-inter text-[9px] font-medium">Scores</span>
+        </div>
+        <div class="flex flex-col items-center justify-center text-[#c6c5d4] py-1 px-3">
+            <span class="material-symbols-outlined text-xl">notifications</span>
+            <span class="font-inter text-[9px] font-medium">Alerts</span>
+        </div>
+    </nav>
+
+    <script>
+        // Slider value updates
+        const sliders = [
+            { slider: 'sentimentSlider', display: 'sentimentValue' },
+            { slider: 'valueSlider', display: 'valueValue' },
+            { slider: 'easeSlider', display: 'easeValue' }
+        ];
+
+        sliders.forEach(({ slider, display }) => {
+            const el = document.getElementById(slider);
+            const displayEl = document.getElementById(display);
+            el.addEventListener('input', () => {
+                displayEl.textContent = parseFloat(el.value).toFixed(1);
+            });
+        });
+
+        // Character count for notes
+        const fieldNotes = document.getElementById('fieldNotes');
+        const charCount = document.getElementById('charCount');
+        fieldNotes.addEventListener('input', () => {
+            charCount.textContent = `${fieldNotes.value.length}/2000`;
+        });
+
+        // Strengths tag toggle
+        document.querySelectorAll('.tag-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('tag-selected');
+                const isSelected = btn.classList.contains('tag-selected');
+                btn.classList.toggle('border-primary', isSelected);
+                btn.classList.toggle('border-outline-variant', !isSelected);
+                btn.classList.toggle('text-primary', isSelected);
+                btn.classList.toggle('text-xs', isSelected);
+                btn.classList.toggle('text-xs', !isSelected);
+            });
+        });
+
+        // Objections tag toggle
+        document.querySelectorAll('.tag-btn-error').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('tag-selected-error');
+                const isSelected = btn.classList.contains('tag-selected-error');
+                btn.classList.toggle('border-error', isSelected);
+                btn.classList.toggle('border-outline-variant', !isSelected);
+                btn.classList.toggle('text-error', isSelected);
+            });
+        });
+
+        // Submit handler
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const data = {
+                sentiment: document.getElementById('sentimentSlider').value,
+                value: document.getElementById('valueSlider').value,
+                ease: document.getElementById('easeSlider').value,
+                notes: document.getElementById('fieldNotes').value,
+                strengths: Array.from(document.querySelectorAll('.tag-btn.tag-selected')).map(b => b.dataset.tag),
+                objections: Array.from(document.querySelectorAll('.tag-btn-error.tag-selected-error')).map(b => b.dataset.tag)
+            };
+            console.log('VOC Submitted:', data);
+            alert('Intelligence submitted successfully.');
+        });
+    </script>
+</body>
+</html>

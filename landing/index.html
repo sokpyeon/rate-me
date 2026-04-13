@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rate Me — The Trust OS for Sales Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+darkMode: "class",
+theme: {
+extend: {
+colors: {
+"surface-container-highest": "#2d3449",
+"on-surface-variant": "#c6c5d4",
+"on-primary": "#001d93",
+"tertiary": "#cdc1e5",
+"secondary-fixed": "#cde5ff",
+"on-tertiary": "#342c49",
+"surface-container-lowest": "#060e20",
+"surface-tint": "#bbc3ff",
+"primary-fixed": "#dee0ff",
+"background": "#0b1326",
+"surface-variant": "#2d3449",
+"primary-container": "#001d92",
+"surface-container": "#171f33",
+"error": "#ffb4ab",
+"surface-container-low": "#131b2e",
+"on-surface": "#dae2fd",
+"secondary": "#94ccff",
+"primary": "#bbc3ff",
+"surface": "#0b1326",
+"on-error": "#690005",
+"outline": "#908f9d"
+},
+fontFamily: { headline: ["Manrope"], body: ["Inter"] }
+}
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.glass-panel { background: rgba(49, 57, 77, 0.6); backdrop-filter: blur(12px); }
+.cosmic-gradient { background: linear-gradient(135deg, #bbc3ff 0%, #001d92 100%); }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body">
+<!-- Nav -->
+<nav class="bg-surface/50 backdrop-blur-xl fixed top-0 left-0 right-0 z-50 border-b border-white/5">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-xl font-black tracking-tight font-headline">Rate Me</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a href="#features" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Features</a>
+<a href="#tiers" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Tiers</a>
+<a href="#benchmarks" class="text-sm text-on-surface-variant hover:text-primary transition-colors">Benchmarks</a>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-primary to-primary-container rounded-full">
+<span class="material-symbols-outlined text-on-primary text-sm">auto_awesome</span>
+<span class="text-xs font-bold text-on-primary">POWERED BY COSMIC</span>
+</div>
+</div>
+</div>
+</nav>
+
+<main class="pt-24">
+<!-- Hero -->
+<section class="max-w-6xl mx-auto px-6 py-20 text-center">
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tight mb-6 leading-tight">
+The Trust OS for<br/>
+<span class="text-transparent bg-clip-text cosmic-gradient">Sales Performance</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-10">
+Portable reputation, performance, and risk intelligence for sales organizations, recruiters, and buyers.
+</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="px-8 py-4 cosmic-gradient text-on-primary font-bold rounded-xl text-lg hover:opacity-90 transition-opacity">
+Request Demo
+</button>
+<button class="px-8 py-4 bg-surface-container border border-white/10 text-on-surface font-bold rounded-xl text-lg hover:bg-surface-container-highest transition-colors">
+View Features
+</button>
+</div>
+</section>
+
+<!-- Value Props -->
+<section id="features" class="max-w-6xl mx-auto px-6 py-16">
+<div class="grid md:grid-cols-3 gap-6">
+<!-- Trust -->
+<div class="bg-surface-container rounded-2xl p-8">
+<div class="w-12 h-12 rounded-xl bg-tertiary/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-tertiary text-2xl">shield</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-2">Trust Intelligence</h3>
+<p class="text-on-surface-variant">HEIMDALL provenance tracks every data point. Enterprise-grade chain-of-custody for defensible decisions.</p>
+</div>
+
+<!-- Performance -->
+<div class="bg-surface-container rounded-2xl p-8">
+<div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-secondary text-2xl">trending_up</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-2">Performance Intelligence</h3>
+<p class="text-on-surface-variant">QUASAR scoring + COSMIC causal analysis. Understand what actually drives better outcomes.</p>
+</div>
+
+<!-- Risk -->
+<div class="bg-surface-container rounded-2xl p-8">
+<div class="w-12 h-12 rounded-xl bg-error/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-error text-2xl">gavel</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-2">Risk Intelligence</h3>
+<p class="text-on-surface-variant">PULSAR adversarial review detects manipulation, collusion, and synthetic input before damage.</p>
+</div>
+</div>
+</section>
+
+<!-- Tiers Overview -->
+<section id="tiers" class="max-w-6xl mx-auto px-6 py-16">
+<h2 class="text-3xl font-headline font-bold text-center mb-10">Choose Your Intelligence Level</h2>
+<div class="grid md:grid-cols-3 gap-6">
+<!-- Base -->
+<div class="bg-surface-container rounded-2xl p-8 border border-white/10">
+<div class="text-xs text-primary uppercase tracking-widest mb-2">Base</div>
+<h3 class="text-2xl font-headline font-bold mb-2">$29<span class="text-sm font-normal text-on-surface-variant">/user/mo</span></h3>
+<p class="text-on-surface-variant mb-6">Essential intelligence for growing teams.</p>
+<ul class="space-y-2 text-sm">
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> VOC 10-question set</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Basic CRM connectors</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Rep profiles</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Simple scorecards</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Basic benchmarking</li>
+</ul>
+</div>
+
+<!-- Gold -->
+<div class="bg-surface-container rounded-2xl p-8 border border-secondary/30 relative">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-secondary text-on-secondary text-xs font-bold rounded-full">MOST POPULAR</div>
+<div class="text-xs text-secondary uppercase tracking-widest mb-2">Gold</div>
+<h3 class="text-2xl font-headline font-bold mb-2">$79<span class="text-sm font-normal text-on-surface-variant">/user/mo</span></h3>
+<p class="text-on-surface-variant mb-6">Serious operating intelligence.</p>
+<ul class="space-y-2 text-sm">
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Everything in Base</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Richer CRM integration</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Financial overlays</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Coaching recommendations</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Manager effectiveness</li>
+</ul>
+</div>
+
+<!-- Platinum -->
+<div class="bg-surface-container rounded-2xl p-8 border border-white/10">
+<div class="text-xs text-tertiary uppercase tracking-widest mb-2">Platinum</div>
+<h3 class="text-2xl font-headline font-bold mb-2">$149<span class="text-sm font-normal text-on-surface-variant">/user/mo</span></h3>
+<p class="text-on-surface-variant mb-6">Enterprise-grade intelligence.</p>
+<ul class="space-y-2 text-sm">
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Everything in Gold</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Live session analysis</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Transcript scoring</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Real-time signals</li>
+<li class="flex items-center gap-2"><span class="text-secondary">✓</span> Executive reporting</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Benchmarks -->
+<section id="benchmarks" class="max-w-6xl mx-auto px-6 py-16">
+<div class="glass-panel rounded-2xl p-10 border border-white/5 text-center">
+<h2 class="text-3xl font-headline font-bold mb-4">Benchmark With Confidence</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto mb-8">
+Anonymized peer comparisons. Industry percentile rankings. Behavioral pattern clustering.
+Your data stays ring-fenced. Peer data stays anonymous.
+</p>
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-surface-container-low rounded-xl p-4">
+<p class="text-2xl font-headline font-bold text-secondary">82%</p>
+<p class="text-xs text-on-surface-variant">Objection Handling</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<p class="text-2xl font-headline font-bold text-secondary">76%</p>
+<p class="text-xs text-on-surface-variant">Discovery</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<p class="text-2xl font-headline font-bold">71%</p>
+<p class="text-xs text-on-surface-variant">Close Rate</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4">
+<p class="text-2xl font-headline font-bold text-secondary">94%</p>
+<p class="text-xs text-on-surface-variant">Integrity</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="max-w-6xl mx-auto px-6 py-20 text-center">
+<h2 class="text-4xl font-headline font-bold mb-4">Ready to build trust?</h2>
+<p class="text-on-surface-variant mb-10">Join forward-thinking sales organizations using Rate Me.</p>
+<button class="px-10 py-5 cosmic-gradient text-on-primary font-bold rounded-xl text-xl hover:opacity-90 transition-opacity">
+Request Demo
+</button>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container border-t border-white/5 py-8">
+<div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold">Rate Me</span>
+<span class="text-xs text-on-surface-variant">— Powered by Cosmic</span>
+</div>
+<div class="flex items-center gap-6 text-sm text-on-surface-variant">
+<a href="#" class="hover:text-primary">Privacy</a>
+<a href="#" class="hover:text-primary">Terms</a>
+<a href="#" class="hover:text-primary">Contact</a>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unified Rep Intelligence | Rate Me Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            colors: {
+                "surface-container-highest": "#2d3449",
+                "on-surface-variant": "#c6c5d4",
+                "on-primary": "#001d93",
+                "tertiary": "#cdc1e5",
+                "secondary-fixed": "#cde5ff",
+                "on-tertiary": "#342c49",
+                "surface-container-lowest": "#060e20",
+                "surface-tint": "#bbc3ff",
+                "tertiary-fixed": "#eaddff",
+                "on-primary-container": "#7d8fff",
+                "outline-variant": "#454652",
+                "on-primary-fixed-variant": "#002ccd",
+                "surface": "#0b1326",
+                "inverse-on-surface": "#283044",
+                "secondary": "#94ccff",
+                "on-surface": "#dae2fd",
+                "surface-dim": "#0b1326",
+                "on-secondary-fixed-variant": "#004b74",
+                "on-secondary-fixed": "#001d32",
+                "inverse-surface": "#dae2fd",
+                "on-background": "#dae2fd",
+                "primary-fixed": "#dee0ff",
+                "secondary-container": "#0375b2",
+                "on-primary-fixed": "#000f5d",
+                "error-container": "#93000a",
+                "background": "#0b1326",
+                "surface-variant": "#2d3449",
+                "on-secondary-container": "#eef5ff",
+                "on-tertiary-fixed-variant": "#4b4260",
+                "primary-container": "#001d92",
+                "surface-container": "#171f33",
+                "tertiary-fixed-dim": "#cdc1e5",
+                "error": "#ffb4ab",
+                "surface-container-low": "#131b2e",
+                "on-error-container": "#ffdad6",
+                "on-secondary": "#003352",
+                "primary": "#bbc3ff",
+                "tertiary-container": "#342b48",
+                "primary-fixed-dim": "#bbc3ff",
+                "surface-bright": "#31394d",
+                "on-tertiary-fixed": "#1f1732",
+                "inverse-primary": "#2848ee",
+                "on-error": "#690005",
+                "secondary-fixed-dim": "#94ccff",
+                "outline": "#908f9d",
+                "on-tertiary-container": "#9e92b5",
+                "surface-container-high": "#222a3d"
+            },
+            fontFamily: {
+                "headline": ["Manrope", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+            }
+        }
+    }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+.glass-panel { background: rgba(45, 52, 73, 0.6); backdrop-filter: blur(12px); }
+.cosmic-gradient { background: linear-gradient(135deg, #bbc3ff 0%, #001d92 100%); }
+.cosmic-glow { box-shadow: 0 0 40px rgba(187, 195, 255, 0.15); }
+</style>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen overflow-x-hidden">
+<!-- SideNavBar (Sovereign Blueprint) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 bg-[#060e20] fixed left-0 top-0 border-r border-[#171f33]/15 font-headline text-sm z-50">
+<div class="p-8">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 cosmic-gradient rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[#0b1326]" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="text-[#dae2fd] font-black tracking-tight leading-none">RATE ME</h1>
+<p class="text-[#c6c5d4] opacity-60 text-[9px] uppercase tracking-widest mt-1">Rep Intelligence</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#c6c5d4] opacity-60 hover:bg-[#171f33] hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c6c5d4] opacity-60 hover:bg-[#171f33] hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="people">people</span>
+<span>Rep Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dae2fd] font-bold bg-[#171f33] border-r-4 border-[#bbc3ff] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person_search" style="font-variation-settings: 'FILL' 1;">person_search</span>
+<span>Identity</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c6c5d4] opacity-60 hover:bg-[#171f33] hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span>Benchmark</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c6c5d4] opacity-60 hover:bg-[#171f33] hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span>Coaching</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#c6c5d4] opacity-60 hover:bg-[#171f33] hover:opacity-100 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span>Recruiter</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-8 border-t border-[#171f33]/50">
+<div class="flex items-center gap-3 px-4 py-2">
+<span class="material-symbols-outlined text-[#bbc3ff]" data-icon="settings_suggest">settings_suggest</span>
+<span class="text-[#c6c5d4] opacity-60">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 mt-2">
+<span class="material-symbols-outlined text-[#bbc3ff]" data-icon="logout">logout</span>
+<span class="text-[#c6c5d4] opacity-60">Logout</span>
+</div>
+</div>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 min-h-screen">
+<!-- TopNav -->
+<header class="flex justify-between items-center w-full px-6 lg:px-10 h-16 bg-[#0b1326] sticky top-0 z-40 border-b border-[#171f33]/30">
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-lowest border-none rounded-full pl-10 pr-4 py-2 text-sm w-72 focus:ring-1 focus:ring-primary placeholder-on-surface-variant/50" placeholder="Search reps, teams, or companies..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[#2d3449] transition-colors">
+<span class="material-symbols-outlined text-[#bbc3ff] text-xl">notifications</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[#2d3449] transition-colors">
+<span class="material-symbols-outlined text-[#bbc3ff] text-xl">help</span>
+</button>
+<div class="flex items-center gap-3 pl-3 border-l border-[#171f33]">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-sm">person</span>
+</div>
+</div>
+</div>
+</header>
+
+<div class="p-6 lg:p-10 max-w-7xl mx-auto space-y-10">
+<!-- Section: REP IDENTITY HEADER -->
+<section class="relative flex flex-col lg:flex-row gap-8 items-start">
+<!-- Avatar + Score Badge -->
+<div class="relative">
+<div class="w-28 h-28 lg:w-40 lg:h-40 rounded-2xl overflow-hidden shadow-2xl ring-4 ring-primary/20">
+<div class="w-full h-full bg-gradient-to-br from-tertiary-container to-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white/80">person</span>
+</div>
+</div>
+<div class="absolute -bottom-3 -right-3 bg-primary text-on-primary px-4 py-2 rounded-xl font-headline font-black text-2xl shadow-lg cosmic-glow">
+9.8
+</div>
+</div>
+
+<!-- Identity Info -->
+<div class="flex-1 space-y-3">
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary/15 text-primary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Verified Sovereign</span>
+<span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Tier 1 Performer</span>
+<span class="bg-tertiary/10 text-tertiary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Rising Star</span>
+</div>
+<h1 class="text-4xl lg:text-5xl font-headline font-extrabold tracking-tight text-on-surface">Marcus Chen</h1>
+<p class="text-lg text-on-surface-variant font-medium">Enterprise Account Executive <span class="text-primary/40 mx-2">|</span> North America (West)</p>
+<div class="flex items-center gap-4 mt-2 text-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">business</span>
+Acme Corporation
+</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+Joined Jan 2023
+</span>
+</div>
+</div>
+
+<!-- Portable Value -->
+<div class="flex flex-col gap-3 min-w-[200px]">
+<div class="bg-surface-container p-5 rounded-2xl">
+<div class="flex items-center justify-between">
+<span class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Portable Value</span>
+<span class="material-symbols-outlined text-secondary text-lg">trending_up</span>
+</div>
+<div class="text-3xl font-headline font-black text-primary mt-1">$187.5K</div>
+<div class="text-xs text-secondary mt-1">+24% YoY</div>
+</div>
+<button class="bg-primary hover:bg-primary-container transition-colors p-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer group">
+<span class="text-on-primary font-bold text-sm">Transfer Reputation</span>
+<span class="material-symbols-outlined text-on-primary group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</section>
+
+<!-- Section: QUASAR SCORE DECOMPOSITION -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<!-- VOC Pulse -->
+<div class="bg-surface-container p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">forum</span>
+</div>
+<h4 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4">VOC Pulse</h4>
+<div class="text-5xl font-headline font-black text-on-surface">94<span class="text-xl text-on-surface-variant">%</span></div>
+<p class="text-sm text-on-surface-variant mt-2">Customer sentiment across 247 feedback cycles</p>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 94%"></div>
+</div>
+</div>
+
+<!-- CRM Outcome -->
+<div class="bg-surface-container p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">analytics</span>
+</div>
+<h4 class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-4">CRM Outcome</h4>
+<div class="text-5xl font-headline font-black text-on-surface">8.7<span class="text-xl text-on-surface-variant">/10</span></div>
+<p class="text-sm text-on-surface-variant mt-2">Pipeline velocity vs. benchmark</p>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 87%"></div>
+</div>
+</div>
+
+<!-- Session Signals -->
+<div class="bg-surface-container-high p-6 rounded-2xl border border-primary/10 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl">waves</span>
+</div>
+<h4 class="text-primary text-xs font-bold uppercase tracking-widest mb-4">Session Signals</h4>
+<div class="text-5xl font-headline font-black text-on-surface">High</div>
+<p class="text-sm text-on-surface-variant mt-2">Behavioral synchrony score</p>
+<div class="flex gap-1.5 mt-4 items-end h-8">
+<div class="w-2 h-3 bg-primary/20 rounded-full"></div>
+<div class="w-2 h-5 bg-primary/30 rounded-full"></div>
+<div class="w-2 h-4 bg-primary/40 rounded-full"></div>
+<div class="w-2 h-7 bg-primary/60 rounded-full"></div>
+<div class="w-2 h-6 bg-primary/80 rounded-full"></div>
+<div class="w-2 h-8 bg-primary rounded-full"></div>
+</div>
+</div>
+</section>
+
+<!-- Section: ECLIPSE + SKILLS BENCHMARK -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- ECLIPSE Trajectory Chart -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-2xl p-8 flex flex-col min-h-[380px]">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-headline font-bold text-on-surface">Performance Trajectory</h3>
+<p class="text-on-surface-variant text-sm">ECLIPSE V.2 — 12-Month Arc</p>
+</div>
+<div class="flex gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs text-on-surface-variant">Marcus</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-surface-container-highest"></span>
+<span class="text-xs text-on-surface-variant">Top 10%</span>
+</div>
+</div>
+</div>
+
+<!-- Chart Area -->
+<div class="flex-1 flex items-end gap-3 px-2 pb-2">
+<div class="flex-1 bg-surface-container h-[35%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/10 scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container h-[50%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/10 scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container h-[45%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/10 scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container h-[65%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/10 scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-highest h-[75%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/20 scale-y-0 group-hover:scale-y-100 transition-transform origin-bottom rounded-t-lg"></div>
+</div>
+<div class="flex-1 bg-surface-container-highest h-[85%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/30 scale-y-100 transition-transform origin-bottom rounded-t-lg border-t-2 border-primary"></div>
+</div>
+<div class="flex-1 bg-surface-container-highest h-[92%] rounded-t-lg relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary/40 scale-y-100 transition-transform origin-bottom rounded-t-lg border-t-2 border-primary"></div>
+</div>
+</div>
+
+<div class="flex justify-between px-2 text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">
+<span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span>
+</div>
+</div>
+
+<!-- Skills + NOVA -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Skills Benchmark -->
+<div class="bg-surface-container p-6 rounded-2xl">
+<h4 class="text-xs font-bold uppercase tracking-widest text-primary mb-6">Skills Benchmark</h4>
+<div class="space-y-5">
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Negotiation</span>
+<span class="text-primary">97th Percentile</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 97%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Discovery</span>
+<span class="text-secondary">89th Percentile</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 89%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Technical Depth</span>
+<span class="text-tertiary">84th Percentile</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span>Follow-Through</span>
+<span class="text-primary">92nd Percentile</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- NOVA Coaching Engine -->
+<div class="glass-panel p-5 rounded-2xl border border-secondary/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary">auto_awesome</span>
+<h4 class="text-sm font-bold text-on-surface">NOVA Coaching Engine</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+"Maru's success is driven by <span class="text-secondary font-bold">strategic questioning</span>. To reach Sovereign+ tier, focus on expanding deal size through proactive expansion conversations."
+</p>
+<button class="text-secondary text-xs font-bold flex items-center gap-1 mt-4 hover:underline">
+Generate COMET Roadmap
+<span class="material-symbols-outlined text-sm">north_east</span>
+</button>
+</div>
+
+<!-- Integrity Flags -->
+<div class="bg-surface-container p-5 rounded-2xl border border-primary/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<h4 class="text-sm font-bold text-on-surface">Integrity Status</h4>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-secondary/10 text-secondary px-2 py-1 rounded-full text-xs font-bold">Verified Authentic</span>
+<span class="text-xs text-on-surface-variant">No flags detected</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section: HEIMDALL Provenance -->
+<section class="bg-surface-container-low rounded-2xl p-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h3 class="text-xl font-headline font-bold text-on-surface">Data Provenance</h3>
+<p class="text-on-surface-variant text-xs">HEIMDALL Integrity Protocol Active</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-tertiary/10 text-tertiary px-4 py-2 rounded-lg text-xs font-bold border border-tertiary/20">
+Confidence: 98.7%
+</span>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">cloud_sync</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">CRM Sync</p>
+<p class="text-sm font-medium">Salesforce</p>
+</div>
+</div>
+<div class="bg-surface-container p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">call</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Session Data</p>
+<p class="text-sm font-medium">Gong.io</p>
+</div>
+</div>
+<div class="bg-surface-container p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">reviews</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">VOC Source</p>
+<p class="text-sm font-medium">HubSpot</p>
+</div>
+</div>
+<div class="bg-surface-container p-4 rounded-xl flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+</div>
+<div>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase">Verification</p>
+<p class="text-sm font-medium">Blockchain</p>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+
+<!-- Mobile Nav -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-2 pb-5 pt-3 bg-[#0b1326]/95 backdrop-blur-xl border-t border-[#bbc3ff]/15 z-50 rounded-t-2xl">
+<div class="flex flex-col items-center text-[#c6c5d4] text-[10px]">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dash</span>
+</div>
+<div class="flex flex-col items-center text-[#c6c5d4] text-[10px]">
+<span class="material-symbols-outlined">people</span>
+<span>Reps</span>
+</div>
+<div class="flex flex-col items-center text-[#bbc3ff]">
+<span class="material-symbols-outlined bg-[#001d92] p-2 rounded-xl">person_search</span>
+</div>
+<div class="flex flex-col items-center text-[#c6c5d4] text-[10px]">
+<span class="material-symbols-outlined">insights</span>
+<span>Bench</span>
+</div>
+<div class="flex flex-col items-center text-[#c6c5d4] text-[10px]">
+<span class="material-symbols-outlined">settings</span>
+<span>More</span>
+</div>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Workbench | Rate Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Surface Hierarchy */
+      --surface: #0b1326;
+      --surface-container-lowest: #060e20;
+      --surface-container: #171f33;
+      --surface-container-high: #2d3449;
+      --surface-container-highest: #3d4460;
+      --surface-variant: #31394d;
+      
+      /* Colors */
+      --primary: #bbc3ff;
+      --primary_container: #001d92;
+      --on-primary: #001d5c;
+      --on-surface: #dae2fd;
+      --on-surface-variant: #c6c5d4;
+      --secondary: #7dd3fc;
+      --secondary_container: #004a63;
+      --tertiary: #e9c0ff;
+      --tertiary_container: #4a0066;
+      --on-tertiary-fixed: #2d0040;
+      --error: #ffb4ab;
+      --error_container: #93000a;
+      --outline-variant: rgba(198, 197, 212, 0.15);
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .display-lg {
+      font-size: 3rem;
+      line-height: 1.1;
+    }
+
+    .headline-lg {
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+
+    .headline-md {
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .label-sm {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .body-sm {
+      font-size: 0.875rem;
+    }
+
+    /* Layout */
+    .app-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface-container-lowest);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--outline-variant);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary_container) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--on-primary);
+    }
+
+    .logo-text {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-section {
+      margin-bottom: var(--space-xl);
+    }
+
+    .nav-label {
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: var(--space-md);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 8px;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-bottom: var(--space-xs);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-item.active {
+      background: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      opacity: 0.7;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: var(--space-xl);
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-xl);
+    }
+
+    .header-left h1 {
+      margin-bottom: var(--space-xs);
+    }
+
+    .header-left p {
+      color: var(--on-surface-variant);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .date-display {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .stat-card {
+      background: var(--surface-container);
+      border-radius: 12px;
+      padding: var(--space-lg);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-trend {
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .stat-trend.positive {
+      color: #4ade80;
+    }
+
+    .stat-trend.negative {
+      color: var(--error);
+    }
+
+    /* Grid Layout */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    /* Pane Style */
+    .pane {
+      background: var(--surface-container);
+      border-radius: 12px;
+      padding: var(--space-lg);
+    }
+
+    .pane-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .pane-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    /* Team Performance Distribution */
+    .performance-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+      height: 200px;
+      padding: var(--space-md) 0;
+    }
+
+    .chart-bar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .bar {
+      width: 100%;
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary_container) 100%);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.5s ease;
+      position: relative;
+    }
+
+    .bar.at-risk {
+      background: linear-gradient(180deg, var(--error) 0%, var(--error_container) 100%);
+    }
+
+    .bar.rising {
+      background: linear-gradient(180deg, var(--secondary) 0%, var(--secondary_container) 100%);
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .bar-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+
+    /* Rep List */
+    .rep-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .rep-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .rep-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .rep-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .rep-info {
+      flex: 1;
+    }
+
+    .rep-name {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .rep-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .rep-score {
+      text-align: right;
+    }
+
+    .score-value {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .score-label {
+      font-size: 0.625rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .score-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .badge-at-risk {
+      background: rgba(255, 180, 171, 0.2);
+      color: var(--error);
+    }
+
+    .badge-rising {
+      background: rgba(125, 211, 252, 0.2);
+      color: var(--secondary);
+    }
+
+    .badge-coaching {
+      background: rgba(233, 192, 255, 0.2);
+      color: var(--tertiary);
+    }
+
+    /* Coaching Queue */
+    .coaching-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-lowest);
+      border-radius: 8px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .coaching-priority {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+
+    .priority-high {
+      background: var(--error);
+      box-shadow: 0 0 8px var(--error);
+    }
+
+    .priority-medium {
+      background: #fbbf24;
+    }
+
+    .priority-low {
+      background: var(--secondary);
+    }
+
+    .coaching-content {
+      flex: 1;
+    }
+
+    .coaching-title {
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    .coaching-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Call Review */
+    .call-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-lowest);
+      border-radius: 8px;
+      margin-bottom: var(--space-sm);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .call-item:hover {
+      background: var(--surface-container-high);
+    }
+
+    .call-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--surface-variant);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .call-info {
+      flex: 1;
+    }
+
+    .call-title {
+      font-weight: 500;
+      font-size: 0.875rem;
+      margin-bottom: 2px;
+    }
+
+    .call-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .call-score {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Intervention Tracking */
+    .intervention-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-lowest);
+      border-radius: 8px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .intervention-status {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-completed {
+      background: rgba(74, 222, 128, 0.2);
+      color: #4ade80;
+    }
+
+    .status-active {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+    }
+
+    .status-scheduled {
+      background: rgba(125, 211, 252, 0.2);
+      color: var(--secondary);
+    }
+
+    .intervention-info {
+      flex: 1;
+    }
+
+    .intervention-title {
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+
+    .intervention-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Benchmark Comparison */
+    .benchmark-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .benchmark-item:last-child {
+      border-bottom: none;
+    }
+
+    .benchmark-label {
+      font-size: 0.875rem;
+    }
+
+    .benchmark-bars {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex: 1;
+      margin-left: var(--space-lg);
+    }
+
+    .benchmark-bar-container {
+      flex: 1;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .benchmark-bar {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .benchmark-bar.team {
+      background: var(--primary);
+    }
+
+    .benchmark-bar.industry {
+      background: var(--on-surface-variant);
+      opacity: 0.5;
+    }
+
+    .benchmark-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      width: 40px;
+      text-align: right;
+    }
+
+    /* Provenance Badge */
+    .provenance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 4px 12px;
+      background: linear-gradient(135deg, var(--tertiary_container) 0%, var(--secondary_container) 100%);
+      border-radius: 20px;
+      font-size: 0.625rem;
+      font-weight: 600;
+      color: var(--on-tertiary-fixed);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary_container) 100%);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-highest);
+      color: var(--on-surface);
+      border: 1px solid rgba(187, 195, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-variant);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface-container-lowest);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-variant);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--surface-container-highest);
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab {
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    .tab.active {
+      color: var(--primary);
+      background: var(--surface-container-high);
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Glassmorphism elements */
+    .glass {
+      background: rgba(49, 57, 77, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Subtle glow for AI elements */
+    .ai-glow {
+      position: relative;
+    }
+
+    .ai-glow::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--tertiary) 100%);
+      border-radius: inherit;
+      opacity: 0.3;
+      filter: blur(8px);
+      z-index: -1;
+    }
+
+    /* Stagger animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">RM</div>
+        <span class="logo-text">Rate Me</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Overview</div>
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+          Manager Workbench
+        </a>
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+          Rep Intelligence
+        </a>
+      </nav>
+
+      <nav class="nav-section">
+        <div class="nav-label">Modules</div>
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+          Session Center
+        </a>
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          Recruiter Command
+        </a>
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          Risk & Integrity
+        </a>
+      </nav>
+
+      <nav class="nav-section" style="margin-top: auto;">
+        <a href="#" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+          Settings
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1 class="headline-lg">Manager Workbench</h1>
+          <p>Team performance, coaching, and intervention management</p>
+        </div>
+        <div class="header-right">
+          <span class="date-display">April 13, 2026</span>
+          <div class="provenance-badge">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            COSMIC Powered
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card animate-in delay-1">
+          <div class="stat-label">Team Average Score</div>
+          <div class="stat-value" style="color: var(--primary)">78.4</div>
+          <div class="stat-trend positive">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg>
+            +3.2 vs last month
+          </div>
+        </div>
+        <div class="stat-card animate-in delay-2">
+          <div class="stat-label">At-Risk Reps</div>
+          <div class="stat-value" style="color: var(--error)">2</div>
+          <div class="stat-trend negative">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
+            +1 this week
+          </div>
+        </div>
+        <div class="stat-card animate-in delay-3">
+          <div class="stat-label">Rising Stars</div>
+          <div class="stat-value" style="color: var(--secondary)">4</div>
+          <div class="stat-trend positive">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg>
+            +2 this month
+          </div>
+        </div>
+        <div class="stat-card animate-in delay-4">
+          <div class="stat-label">Active Interventions</div>
+          <div class="stat-value">7</div>
+          <div class="stat-trend">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M5 12h14"></path></svg>
+            3 completing this week
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- Left Column -->
+        <div class="left-column">
+          <!-- Team Performance -->
+          <div class="pane animate-in delay-2" style="margin-bottom: var(--space-lg);">
+            <div class="pane-header">
+              <h2 class="pane-title">Team Performance Distribution</h2>
+              <button class="btn btn-secondary">Export</button>
+            </div>
+            <div class="performance-chart">
+              <div class="chart-bar">
+                <div class="bar-value">62</div>
+                <div class="bar at-risk" style="height: 40%"></div>
+                <div class="bar-label">0-59</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar-value">68</div>
+                <div class="bar" style="height: 55%"></div>
+                <div class="bar-label">60-69</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar-value">82</div>
+                <div class="bar" style="height: 85%"></div>
+                <div class="bar-label">70-79</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar-value">91</div>
+                <div class="bar rising" style="height: 95%"></div>
+                <div class="bar-label">80-89</div>
+              </div>
+              <div class="chart-bar">
+                <div class="bar-value">4</div>
+                <div class="bar rising" style="height: 20%"></div>
+                <div class="bar-label">90+</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- At-Risk & Rising Stars -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg);">
+            <!-- At-Risk Reps -->
+            <div class="pane animate-in delay-3">
+              <div class="pane-header">
+                <h2 class="pane-title">At-Risk Reps</h2>
+                <span class="label-sm" style="color: var(--error)">2</span>
+              </div>
+              <div class="rep-list">
+                <div class="rep-item">
+                  <div class="rep-avatar" style="background: var(--error_container); color: var(--error)">MR</div>
+                  <div class="rep-info">
+                    <div class="rep-name">Marcus Riley</div>
+                    <div class="rep-meta">AE · Enterprise · 8 months</div>
+                  </div>
+                  <div class="rep-score">
+                    <div class="score-value" style="color: var(--error)">54</div>
+                    <div class="score-label">Score</div>
+                    <span class="score-badge badge-at-risk">At Risk</span>
+                  </div>
+                </div>
+                <div class="rep-item">
+                  <div class="rep-avatar" style="background: rgba(255, 180, 171, 0.3); color: var(--error)">SH</div>
+                  <div class="rep-info">
+                    <div class="rep-name">Sarah Hughes</div>
+                    <div class="rep-meta">AE · Mid-Market · 4 months</div>
+                  </div>
+                  <div class="rep-score">
+                    <div class="score-value" style="color: var(--error)">58</div>
+                    <div class="score-label">Score</div>
+                    <span class="score-badge badge-at-risk">At Risk</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rising Stars -->
+            <div class="pane animate-in delay-4">
+              <div class="pane-header">
+                <h2 class="pane-title">Rising Stars</h2>
+                <span class="label-sm" style="color: var(--secondary)">4</span>
+              </div>
+              <div class="rep-list">
+                <div class="rep-item">
+                  <div class="rep-avatar" style="background: var(--secondary_container); color: var(--secondary)">JK</div>
+                  <div class="rep-info">
+                    <div class="rep-name">Jordan Kim</div>
+                    <div class="rep-meta">AE · SMB · 6 months</div>
+                  </div>
+                  <div class="rep-score">
+                    <div class="score-value" style="color: var(--secondary)">91</div>
+                    <div class="score-label">Score</div>
+                    <span class="score-badge badge-rising">Rising</span>
+                  </div>
+                </div>
+                <div class="rep-item">
+                  <div class="rep-avatar" style="background: var(--secondary_container); color: var(--secondary)">AP</div>
+                  <div class="rep-info">
+                    <div class="rep-name">Aisha Patel</div>
+                    <div class="rep-meta">SDR · Enterprise · 3 months</div>
+                  </div>
+                  <div class="rep-score">
+                    <div class="score-value" style="color: var(--secondary)">88</div>
+                    <div class="score-label">Score</div>
+                    <span class="score-badge badge-rising">Rising</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+          <!-- Coaching Queue -->
+          <div class="pane animate-in delay-3" style="margin-bottom: var(--space-lg);">
+            <div class="pane-header">
+              <h2 class="pane-title">Coaching Queue</h2>
+              <button class="btn btn-primary">+ New Plan</button>
+            </div>
+            <div class="coaching-item">
+              <div class="coaching-priority priority-high"></div>
+              <div class="coaching-content">
+                <div class="coaching-title">Marcus Riley - Discovery Skills</div>
+                <div class="coaching-meta">Last session: 2 days ago · Next: Tomorrow</div>
+              </div>
+            </div>
+            <div class="coaching-item">
+              <div class="coaching-priority priority-high"></div>
+              <div class="coaching-content">
+                <div class="coaching-title">Sarah Hughes - Objection Handling</div>
+                <div class="coaching-meta">Last session: 5 days ago · Next: This week</div>
+              </div>
+            </div>
+            <div class="coaching-item">
+              <div class="coaching-priority priority-medium"></div>
+              <div class="coaching-content">
+                <div class="coaching-title">David Chen - Demo Excellence</div>
+                <div class="coaching-meta">Last session: 1 week ago · Next: Next week</div>
+              </div>
+            </div>
+            <div class="coaching-item">
+              <div class="coaching-priority priority-low"></div>
+              <div class="coaching-content">
+                <div class="coaching-title">Lisa Wong - Follow-up Rigor</div>
+                <div class="coaching-meta">Last session: 1 week ago · Next: Next week</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Call / Transcript Review -->
+          <div class="pane animate-in delay-4" style="margin-bottom: var(--space-lg);">
+            <div class="pane-header">
+              <h2 class="pane-title">Recent Calls</h2>
+              <button class="btn btn-secondary">View All</button>
+            </div>
+            <div class="call-item">
+              <div class="call-icon">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="color: var(--primary)"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </div>
+              <div class="call-info">
+                <div class="call-title">Marcus Riley - Acme Corp</div>
+                <div class="call-meta">Yesterday · 34 min · 72 score</div>
+              </div>
+              <div class="call-score" style="color: var(--error)">72</div>
+            </div>
+            <div class="call-item">
+              <div class="call-icon">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="color: var(--primary)"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </div>
+              <div class="call-info">
+                <div class="call-title">Jordan Kim - TechFlow Inc</div>
+                <div class="call-meta">Today · 28 min · 94 score</div>
+              </div>
+              <div class="call-score" style="color: var(--secondary)">94</div>
+            </div>
+            <div class="call-item">
+              <div class="call-icon">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="color: var(--primary)"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+              </div>
+              <div class="call-info">
+                <div class="call-title">Aisha Patel - DataSync</div>
+                <div class="call-meta">Today · 22 min · 89 score</div>
+              </div>
+              <div class="call-score" style="color: var(--secondary)">89</div>
+            </div>
+          </div>
+
+          <!-- Intervention Tracking -->
+          <div class="pane animate-in delay-4" style="margin-bottom: var(--space-lg);">
+            <div class="pane-header">
+              <h2 class="pane-title">Intervention Tracking</h2>
+            </div>
+            <div class="intervention-item">
+              <div class="intervention-info">
+                <div class="intervention-title">Marcus - Weekly Check-ins</div>
+                <div class="intervention-meta">Started 2 weeks ago · 4 of 8 sessions</div>
+              </div>
+              <div class="intervention-status status-active">Active</div>
+            </div>
+            <div class="intervention-item">
+              <div class="intervention-info">
+                <div class="intervention-title">Sarah - Discovery Bootcamp</div>
+                <div class="intervention-meta">Started 1 week ago · 2 of 6 sessions</div>
+              </div>
+              <div class="intervention-status status-active">Active</div>
+            </div>
+            <div class="intervention-item">
+              <div class="intervention-info">
+                <div class="intervention-title">Tom - Pipeline Review</div>
+                <div class="intervention-meta">Completed Mar 28 · 8 sessions</div>
+              </div>
+              <div class="intervention-status status-completed">Completed</div>
+            </div>
+          </div>
+
+          <!-- Team Benchmark -->
+          <div class="pane animate-in delay-4">
+            <div class="pane-header">
+              <h2 class="pane-title">Team vs. Industry</h2>
+            </div>
+            <div class="benchmark-item">
+              <span class="benchmark-label">Discovery Score</span>
+              <div class="benchmark-bars">
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar team" style="width: 82%"></div>
+                </div>
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar industry" style="width: 71%"></div>
+                </div>
+              </div>
+              <div class="benchmark-value">82%</div>
+            </div>
+            <div class="benchmark-item">
+              <span class="benchmark-label">Objection Handling</span>
+              <div class="benchmark-bars">
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar team" style="width: 75%"></div>
+                </div>
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar industry" style="width: 68%"></div>
+                </div>
+              </div>
+              <div class="benchmark-value">75%</div>
+            </div>
+            <div class="benchmark-item">
+              <span class="benchmark-label">Demo Quality</span>
+              <div class="benchmark-bars">
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar team" style="width: 79%"></div>
+                </div>
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar industry" style="width: 74%"></div>
+                </div>
+              </div>
+              <div class="benchmark-value">79%</div>
+            </div>
+            <div class="benchmark-item">
+              <span class="benchmark-label">Follow-up Rigor</span>
+              <div class="benchmark-bars">
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar team" style="width: 68%"></div>
+                </div>
+                <div class="benchmark-bar-container">
+                  <div class="benchmark-bar industry" style="width: 65%"></div>
+                </div>
+              </div>
+              <div class="benchmark-value">68%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Talent Intelligence | Rate Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --surface: #0b1326;
+            --surface-container-lowest: #060e20;
+            --surface-container: #171f33;
+            --surface-container-low: #0f1729;
+            --surface-container-high: #222b44;
+            --surface-container-highest: #2d3449;
+            --surface-bright: #31394d;
+            --primary: #bbc3ff;
+            --primary_container: #001d92;
+            --secondary: #6de5f5;
+            --secondary_container: #004f5c;
+            --tertiary: #d4b8ff;
+            --tertiary_container: #3a1f5c;
+            --on-surface: #dae2fd;
+            --on-surface-variant: #c6c5d4;
+            --outline-variant: rgba(198, 197, 212, 0.15);
+            --error: #ffb4ab;
+            --success: #7ddba7;
+            --warning: #ffd666;
+            --radius-lg: 0.5rem;
+            --radius-xl: 0.75rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface);
+            color: var(--on-surface);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .display-lg {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .headline-lg {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .headline-md {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .label-sm {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .body-sm {
+            font-size: 0.875rem;
+        }
+
+        /* Layout */
+        .app-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface-container-lowest);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-right: 1px solid var(--outline-variant);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary_container) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--surface-container-lowest);
+        }
+
+        .logo-text {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .nav-section {
+            margin-top: 1rem;
+        }
+
+        .nav-label {
+            color: var(--on-surface-variant);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0.5rem;
+            border-radius: var(--radius-lg);
+            color: var(--on-surface-variant);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-container);
+            color: var(--on-surface);
+        }
+
+        .nav-item.active {
+            background: var(--surface-container-high);
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        .nav-item.active .nav-icon {
+            opacity: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .header-left h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .header-subtitle {
+            color: var(--on-surface-variant);
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-lg);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary_container) 100%);
+            color: var(--surface-container-lowest);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(187, 195, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface-container-highest);
+            color: var(--on-surface);
+            border: 1px solid rgba(187, 195, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-bright);
+        }
+
+        /* Cards & Containers */
+        .card {
+            background: var(--surface-container-low);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: var(--surface-container-low);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+        }
+
+        .stat-label {
+            color: var(--on-surface-variant);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--error);
+        }
+
+        /* Cosmos Badge */
+        .cosmos-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            background: linear-gradient(135deg, var(--tertiary_container) 0%, var(--secondary_container) 100%);
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--on-surface);
+        }
+
+        /* Score Indicators */
+        .score-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .score-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(var(--primary) calc(var(--score) * 3.6deg), var(--surface-container-highest) 0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .score-ring.score-high {
+            color: var(--success);
+        }
+
+        .score-ring.score-medium {
+            color: var(--warning);
+        }
+
+        .score-ring.score-low {
+            color: var(--error);
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            color: var(--on-surface-variant);
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background: var(--surface-container);
+        }
+
+        /* Employee Row */
+        .employee-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .employee-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary_container) 0%, var(--tertiary_container) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .employee-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .employee-info p {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Risk Tags */
+        .risk-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .risk-tag.high {
+            background: rgba(255, 180, 171, 0.15);
+            color: var(--error);
+        }
+
+        .risk-tag.medium {
+            background: rgba(255, 214, 102, 0.15);
+            color: var(--warning);
+        }
+
+        .risk-tag.low {
+            background: rgba(125, 219, 167, 0.15);
+            color: var(--success);
+        }
+
+        .risk-tag.safe {
+            background: rgba(187, 195, 255, 0.15);
+            color: var(--primary);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 6px;
+            background: var(--surface-container-high);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-fill.high {
+            background: var(--success);
+        }
+
+        .progress-fill.medium {
+            background: var(--warning);
+        }
+
+        .progress-fill.low {
+            background: var(--error);
+        }
+
+        /* Volatility Chart */
+        .volatility-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 60px;
+            padding: 0.5rem 0;
+        }
+
+        .volatility-bar {
+            flex: 1;
+            background: var(--surface-container-high);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .volatility-bar:hover {
+            background: var(--primary);
+        }
+
+        .volatility-bar.up {
+            background: var(--success);
+        }
+
+        .volatility-bar.down {
+            background: var(--error);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--surface-container-lowest);
+            padding: 0.25rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            background: transparent;
+        }
+
+        .tab:hover {
+            color: var(--on-surface);
+        }
+
+        .tab.active {
+            background: var(--surface-container-high);
+            color: var(--primary);
+        }
+
+        /* Search */
+        .search-bar {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: var(--radius-lg);
+            color: var(--on-surface);
+            font-size: 0.9rem;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-bar input::placeholder {
+            color: var(--on-surface-variant);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--on-surface-variant);
+        }
+
+        /* Manager Card */
+        .manager-card {
+            background: var(--surface-container);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .manager-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .manager-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary_container) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--surface-container-lowest);
+        }
+
+        .manager-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .manager-stat {
+            text-align: center;
+        }
+
+        .manager-stat-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .manager-stat-label {
+            font-size: 0.7rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Coaching Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--surface-container-high);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0.25rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--surface);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--on-surface-variant);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--surface-container-lowest);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--surface-container-high);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--surface-bright);
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">RM</div>
+                <span class="logo-text">Rate Me</span>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">Overview</div>
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    Talent Intelligence
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">Modules</div>
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                    </svg>
+                    Performance
+                </a>
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    Coaching
+                </a>
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    Retention
+                </a>
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                    </svg>
+                    Development
+                </a>
+            </div>
+
+            <div class="nav-section" style="margin-top: auto;">
+                <a class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    Settings
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="display-lg">HR Talent Intelligence</h1>
+                    <p class="header-subtitle">Internal talent management, development & retention</p>
+                </div>
+                <div class="header-actions">
+                    <span class="cosmos-badge">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        Powered by COSMIC
+                    </span>
+                    <button class="btn btn-primary">+ New Coaching Plan</button>
+                </div>
+            </header>
+
+            <!-- Search -->
+            <div class="search-bar">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" placeholder="Search employees, managers, or teams...">
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="grid-3">
+                <div class="stat-card">
+                    <div class="stat-label">Total Employees</div>
+                    <div class="stat-value">247</div>
+                    <div class="stat-change positive">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        </svg>
+                        +12 this quarter
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">At-Risk Retention</div>
+                    <div class="stat-value" style="color: var(--error);">18</div>
+                    <div class="stat-change negative">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                        </svg>
+                        +3 from last month
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Promotion Ready</div>
+                    <div class="stat-value" style="color: var(--success);">34</div>
+                    <div class="stat-change positive">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        </svg>
+                        Ready for review
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active">All Talent</button>
+                <button class="tab">At-Risk</button>
+                <button class="tab">High Potential</button>
+                <button class="tab">Promotion Ready</button>
+                <button class="tab">Manager View</button>
+            </div>
+
+            <!-- Main Content Grid -->
+            <div class="grid-2">
+                <!-- Talent Table -->
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h3 class="card-title">Employee Roster</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-secondary" style="padding: 0.5rem 0.75rem; font-size: 0.8rem;">Export</button>
+                            <button class="btn btn-secondary" style="padding: 0.5rem 0.75rem; font-size: 0.8rem;">Filter</button>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Role</th>
+                                <th>Performance Score</th>
+                                <th>Volatility</th>
+                                <th>Retention Risk</th>
+                                <th>Development Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">SK</div>
+                                        <div class="employee-info">
+                                            <h4>Sarah Kim</h4>
+                                            <p>Enterprise AE</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Enterprise Account Executive</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div class="score-ring score-high" style="--score: 85; width: 48px; height: 48px; font-size: 1rem;">85</div>
+                                        <span class="risk-tag safe">Top Performer</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="volatility-chart">
+                                        <div class="volatility-bar up" style="height: 60%"></div>
+                                        <div class="volatility-bar up" style="height: 75%"></div>
+                                        <div class="volatility-bar" style="height: 50%"></div>
+                                        <div class="volatility-bar up" style="height: 85%"></div>
+                                        <div class="volatility-bar up" style="height: 70%"></div>
+                                        <div class="volatility-bar" style="height: 45%"></div>
+                                        <div class="volatility-bar up" style="height: 90%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="risk-tag low">Low</span></td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <div style="font-size: 0.85rem; font-weight: 500;">Leadership Track</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill high" style="width: 75%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">MR</div>
+                                        <div class="employee-info">
+                                            <h4>Marcus Rodriguez</h4>
+                                            <p>SDR Lead</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Sales Development Rep</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div class="score-ring score-medium" style="--score: 72; width: 48px; height: 48px; font-size: 1rem;">72</div>
+                                        <span class="risk-tag medium">Consistent</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="volatility-chart">
+                                        <div class="volatility-bar" style="height: 40%"></div>
+                                        <div class="volatility-bar" style="height: 55%"></div>
+                                        <div class="volatility-bar" style="height: 45%"></div>
+                                        <div class="volatility-bar" style="height: 50%"></div>
+                                        <div class="volatility-bar" style="height: 60%"></div>
+                                        <div class="volatility-bar" style="height: 50%"></div>
+                                        <div class="volatility-bar" style="height: 55%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="risk-tag low">Low</span></td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <div style="font-size: 0.85rem; font-weight: 500;">Skill Building</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill medium" style="width: 45%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">JL</div>
+                                        <div class="employee-info">
+                                            <h4>Jessica Lee</h4>
+                                            <p>Account Manager</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Account Manager</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div class="score-ring score-low" style="--score: 58; width: 48px; height: 48px; font-size: 1rem;">58</div>
+                                        <span class="risk-tag high">Declining</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="volatility-chart">
+                                        <div class="volatility-bar up" style="height: 80%"></div>
+                                        <div class="volatility-bar down" style="height: 30%"></div>
+                                        <div class="volatility-bar down" style="height: 25%"></div>
+                                        <div class="volatility-bar down" style="height: 20%"></div>
+                                        <div class="volatility-bar down" style="height: 35%"></div>
+                                        <div class="volatility-bar" style="height: 40%"></div>
+                                        <div class="volatility-bar down" style="height: 30%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="risk-tag high">High</span></td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <div style="font-size: 0.85rem; font-weight: 500; color: var(--error);">Coaching Required</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill low" style="width: 20%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">DT</div>
+                                        <div class="employee-info">
+                                            <h4>David Thompson</h4>
+                                            <p>SE</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Sales Engineer</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div class="score-ring score-high" style="--score: 91; width: 48px; height: 48px; font-size: 1rem;">91</div>
+                                        <span class="risk-tag safe">Elite</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="volatility-chart">
+                                        <div class="volatility-bar up" style="height: 90%"></div>
+                                        <div class="volatility-bar up" style="height: 85%"></div>
+                                        <div class="volatility-bar up" style="height: 95%"></div>
+                                        <div class="volatility-bar up" style="height: 88%"></div>
+                                        <div class="volatility-bar up" style="height: 92%"></div>
+                                        <div class="volatility-bar up" style="height: 90%"></div>
+                                        <div class="volatility-bar up" style="height: 95%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="risk-tag medium">Medium</span></td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <div style="font-size: 0.85rem; font-weight: 500;">Promotion Ready</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill high" style="width: 90%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="employee-cell">
+                                        <div class="employee-avatar">AP</div>
+                                        <div class="employee-info">
+                                            <h4>Amanda Park</h4>
+                                            <p>AE</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Account Executive</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div class="score-ring score-medium" style="--score: 68; width: 48px; height: 48px; font-size: 1rem;">68</div>
+                                        <span class="risk-tag medium">Average</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="volatility-chart">
+                                        <div class="volatility-bar" style="height: 60%"></div>
+                                        <div class="volatility-bar" style="height: 70%"></div>
+                                        <div class="volatility-bar up" style="height: 80%"></div>
+                                        <div class="volatility-bar" style="height: 65%"></div>
+                                        <div class="volatility-bar down" style="height: 45%"></div>
+                                        <div class="volatility-bar" style="height: 70%"></div>
+                                        <div class="volatility-bar" style="height: 65%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="risk-tag medium">Medium</span></td>
+                                <td>
+                                    <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                                        <div style="font-size: 0.85rem; font-weight: 500;">In Development</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill medium" style="width: 60%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manager Effectiveness & Coaching -->
+            <div class="grid-2">
+                <!-- Manager Effectiveness -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Manager Effectiveness</h3>
+                        <button class="btn btn-secondary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">View All</button>
+                    </div>
+                    
+                    <div class="manager-card">
+                        <div class="manager-header">
+                            <div class="manager-avatar">JW</div>
+                            <div>
+                                <h4 style="font-weight: 600;">James Wilson</h4>
+                                <p style="font-size: 0.8rem; color: var(--on-surface-variant);">VP of Sales</p>
+                            </div>
+                        </div>
+                        <div class="manager-stats">
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--success);">12</div>
+                                <div class="manager-stat-label">Direct Reports</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value">4.2</div>
+                                <div class="manager-stat-label">Avg Team Score</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--success);">92%</div>
+                                <div class="manager-stat-label">Retention</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--warning);">2</div>
+                                <div class="manager-stat-label">At-Risk</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="manager-card">
+                        <div class="manager-header">
+                            <div class="manager-avatar" style="background: linear-gradient(135deg, var(--tertiary) 0%, var(--tertiary_container) 100%);">EM</div>
+                            <div>
+                                <h4 style="font-weight: 600;">Elena Martinez</h4>
+                                <p style="font-size: 0.8rem; color: var(--on-surface-variant);">Sales Manager</p>
+                            </div>
+                        </div>
+                        <div class="manager-stats">
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--warning);">8</div>
+                                <div class="manager-stat-label">Direct Reports</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value">3.8</div>
+                                <div class="manager-stat-label">Avg Team Score</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--error);">75%</div>
+                                <div class="manager-stat-label">Retention</div>
+                            </div>
+                            <div class="manager-stat">
+                                <div class="manager-stat-value" style="color: var(--error);">3</div>
+                                <div class="manager-stat-label">At-Risk</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Coaching Plans -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Active Coaching Plans</h3>
+                        <button class="btn btn-secondary" style="padding: 0.375rem 0.75rem; font-size: 0.75rem;">+ New Plan</button>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">Apr 10, 2026 — James Wilson</div>
+                            <div class="timeline-title">Performance Improvement Plan — Jessica Lee</div>
+                            <div class="timeline-desc">Weekly coaching sessions initiated. Focus: discovery skills and pipeline management. Next review in 14 days.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Apr 5, 2026 — Elena Martinez</div>
+                            <div class="timeline-title">Development Plan — Marcus Rodriguez</div>
+                            <div class="timeline-desc"> SDR-to-AE ramp preparation. Weekly role-play sessions. Target: promotion readiness by Q3.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mar 28, 2026 — James Wilson</div>
+                            <div class="timeline-title">Leadership Mentorship — Sarah Kim</div>
+                            <div class="timeline-desc">Executive presence coaching. Assigned to shadow VP meetings. 30-day check-in completed.</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">Mar 15, 2026 — Elena Martinez</div>
+                            <div class="timeline-title">Skill Rebuild — Amanda Park</div>
+                            <div class="timeline-desc">Territory planning and account strategy. Bi-weekly progress reviews. On track.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Retention Signals -->
+            <div class="grid-3" style="margin-top: 1.5rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Promotion Signals</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: var(--surface-container); border-radius: var(--radius-lg);">
+                            <div class="employee-cell">
+                                <div class="employee-avatar">SK</div>
+                                <div class="employee-info">
+                                    <h4 style="font-size: 0.9rem;">Sarah Kim</h4>
+                                    <p style="font-size: 0.75rem;">Enterprise AE → Sr. AE</p>
+                                </div>
+                            </div>
+                            <span class="cosmos-badge">Ready</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: var(--surface-container); border-radius: var(--radius-lg);">
+                            <div class="employee-cell">
+                                <div class="employee-avatar">DT</div>
+                                <div class="employee-info">
+                                    <h4 style="font-size: 0.9rem;">David Thompson</h4>
+                                    <p style="font-size: 0.75rem;">SE → Senior SE</p>
+                                </div>
+                            </div>
+                            <span class="cosmos-badge">Ready</span>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; background: var(--surface-container); border-radius: var(--radius-lg);">
+                            <div class="employee-cell">
+                                <div class="employee-avatar">MR</div>
+                                <div class="employee-info">
+                                    <h4 style="font-size: 0.9rem;">Marcus Rodriguez</h4>
+                                    <p style="font-size: 0.75rem;">SDR → AE</p>
+                                </div>
+                            </div>
+                            <span class="risk-tag medium">In Progress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Flight Risk Alerts</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="padding: 0.75rem; background: rgba(255, 180, 171, 0.1); border: 1px solid rgba(255, 180, 171, 0.2); border-radius: var(--radius-lg);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; font-size: 0.9rem;">Jessica Lee</span>
+                                <span class="risk-tag high">Critical</span>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--on-surface-variant);">Score dropped 15 pts in 60 days. Recent disengagement signals detected.</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: rgba(255, 214, 102, 0.1); border: 1px solid rgba(255, 214, 102, 0.2); border-radius: var(--radius-lg);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; font-size: 0.9rem;">Tom Chen</span>
+                                <span class="risk-tag medium">Warning</span>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--on-surface-variant);">No promotion in 24 months. Market salary gap identified.</p>
+                        </div>
+                        <div style="padding: 0.75rem; background: rgba(255, 214, 102, 0.1); border: 1px solid rgba(255, 214, 102, 0.2); border-radius: var(--radius-lg);">
+                            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-weight: 600; font-size: 0.9rem;">Nina Patel</span>
+                                <span class="risk-tag medium">Warning</span>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--on-surface-variant);">Manager change 90 days ago. Still in adjustment phase.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Development Readiness</h3>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.85rem;">Leadership Skills</span>
+                                <span style="font-size: 0.85rem; color: var(--success);">78%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill high" style="width: 78%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.85rem;">Technical Expertise</span>
+                                <span style="font-size: 0.85rem; color: var(--success);">92%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill high" style="width: 92%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.85rem;">Communication</span>
+                                <span style="font-size: 0.85rem; color: var(--warning);">65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill medium" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.85rem;">Strategic Thinking</span>
+                                <span style="font-size: 0.85rem; color: var(--error);">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill low" style="width: 45%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

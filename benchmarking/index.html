@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benchmarking | Rate Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --surface: #0b1326;
+            --surface-container-lowest: #060e20;
+            --surface-container: #171f33;
+            --surface-container-high: #2d3449;
+            --surface-container-highest: #3d4359;
+            --surface-variant: #3d4359;
+            --primary: #bbc3ff;
+            --primary-container: #001d92;
+            --secondary: #7dd3fc;
+            --tertiary: #c4b5fd;
+            --tertiary-container: #4c1d95;
+            --on-surface: #dae2fd;
+            --on-surface-variant: #c6c5d4;
+            --on-primary: #00134d;
+            --outline: #444c5e;
+            --outline-variant: rgba(187, 195, 255, 0.15);
+            --error: #f2b8b5;
+            --success: #7ee2b8;
+            --warning: #fde047;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface);
+            color: var(--on-surface);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface-container-lowest);
+            padding: 2rem 1.5rem;
+            border-right: 1px solid var(--outline-variant);
+        }
+
+        .logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            margin-bottom: 3rem;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+            padding-left: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            color: var(--on-surface-variant);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-container);
+            color: var(--on-surface);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-container), var(--tertiary-container));
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2.5rem 3rem;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 2.5rem;
+        }
+
+        .page-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--on-surface-variant);
+            font-size: 1rem;
+        }
+
+        /* Filters Bar */
+        .filters-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            color: var(--on-surface-variant);
+        }
+
+        .filter-select {
+            background: var(--surface-container);
+            border: 1px solid var(--outline-variant);
+            color: var(--on-surface);
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-change {
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+        }
+
+        .stat-change.negative {
+            color: var(--error);
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Benchmark Cards */
+        .benchmark-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .benchmark-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .benchmark-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .benchmark-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .benchmark-subtitle {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+        }
+
+        .percentile-badge {
+            background: linear-gradient(135deg, var(--tertiary-container), var(--primary-container));
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .percentile-badge.rising {
+            background: linear-gradient(135deg, #065f46, #065f46);
+            color: var(--success);
+        }
+
+        .benchmark-visual {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.25rem 0;
+        }
+
+        .percentile-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--surface-container-high);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .percentile-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .percentile-marker {
+            position: absolute;
+            top: -4px;
+            width: 2px;
+            height: 16px;
+            background: var(--on-surface);
+            transform: translateX(-50%);
+        }
+
+        .benchmark-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--outline-variant);
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            color: var(--on-surface-variant);
+            margin-top: 0.25rem;
+        }
+
+        .metric-ring {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 0.5rem;
+            position: relative;
+        }
+
+        .ring-svg {
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: var(--surface-container-high);
+            stroke-width: 6;
+        }
+
+        .ring-fill {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 6;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .ring-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Peer Groups */
+        .peer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .peer-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .peer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .peer-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            background: var(--surface-container-high);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .peer-name {
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .peer-range {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Role Benchmarks */
+        .role-benchmarks {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .role-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .role-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .role-score {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .role-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .role-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .role-bar-label {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            width: 100px;
+        }
+
+        .role-bar-track {
+            flex: 1;
+            height: 6px;
+            background: var(--surface-container-high);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .role-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .role-bar-fill.low {
+            background: var(--error);
+        }
+
+        .role-bar-fill.mid {
+            background: var(--warning);
+        }
+
+        .role-bar-fill.high {
+            background: var(--success);
+        }
+
+        .role-bar-value {
+            font-size: 0.75rem;
+            width: 30px;
+            text-align: right;
+        }
+
+        /* Trajectory */
+        .trajectory-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .trajectory-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .trajectory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .trajectory-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .trajectory-subtitle {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+        }
+
+        .trajectory-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.5rem;
+            height: 120px;
+            padding-top: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: var(--surface-container-high);
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s ease;
+            position: relative;
+        }
+
+        .chart-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 4px 4px 0 0;
+        }
+
+        .chart-bar.highlight::after {
+            background: var(--primary);
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.65rem;
+            color: var(--on-surface-variant);
+        }
+
+        .trend-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .trend-badge.up {
+            background: rgba(126, 226, 184, 0.15);
+            color: var(--success);
+        }
+
+        .trend-badge.down {
+            background: rgba(242, 184, 181, 0.15);
+            color: var(--error);
+        }
+
+        .trend-badge.stable {
+            background: rgba(198, 197, 212, 0.15);
+            color: var(--on-surface-variant);
+        }
+
+        /* Behavioral Patterns */
+        .behavior-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .behavior-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .behavior-cluster {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.75rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .behavior-cluster.alpha {
+            background: linear-gradient(135deg, var(--tertiary-container), var(--primary-container));
+        }
+
+        .behavior-cluster.beta {
+            background: linear-gradient(135deg, #1e3a5f, #1e3a5f);
+        }
+
+        .behavior-cluster.gamma {
+            background: linear-gradient(135deg, #3d1d5c, #3d1d5c);
+        }
+
+        .behavior-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .behavior-desc {
+            font-size: 0.7rem;
+            color: var(--on-surface-variant);
+            line-height: 1.4;
+        }
+
+        /* Manager Effectiveness */
+        .manager-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .manager-card {
+            background: var(--surface-container);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .manager-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .manager-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--surface-container-high);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .manager-info {
+            flex: 1;
+        }
+
+        .manager-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .manager-team {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+        }
+
+        .manager-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .manager-metric {
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--surface-container-lowest);
+            border-radius: 0.5rem;
+        }
+
+        .manager-metric-value {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .manager-metric-label {
+            font-size: 0.7rem;
+            color: var(--on-surface-variant);
+            margin-top: 0.25rem;
+        }
+
+        /* COSMIC Badge */
+        .cosmic-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: linear-gradient(135deg, var(--tertiary_container), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0.25rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        /* Export Button */
+        .export-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface-container-high);
+            border: 1px solid var(--outline-variant);
+            color: var(--on-surface);
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .export-btn:hover {
+            background: var(--surface-container-highest);
+            border-color: var(--primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--on-surface-variant);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .benchmark-grid {
+                grid-template-columns: 1fr;
+            }
+            .peer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .behavior-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .manager-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
+            .main {
+                padding: 1.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .role-benchmarks {
+                grid-template-columns: 1fr;
+            }
+            .trajectory-section {
+                grid-template-columns: 1fr;
+            }
+            .manager-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">Rate<span>Me</span></div>
+            <div class="tagline">Powered by COSMIC</div>
+
+            <div class="nav-section">
+                <div class="nav-label">Intelligence</div>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">👤</span>
+                    Rep Profiles
+                </a>
+                <a class="nav-item active" href="#">
+                    <span class="nav-icon">📈</span>
+                    Benchmarking
+                </a>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">🎯</span>
+                    Coaching
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">Workflows</div>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">🔍</span>
+                    Recruiter
+                </a>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">👥</span>
+                    HR / Talent
+                </a>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">📋</span>
+                    Sessions
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">Settings</div>
+                <a class="nav-item" href="#">
+                    <span class="nav-icon">⚙️</span>
+                    Enterprise
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <header class="header">
+                <h1 class="page-title">Benchmarking</h1>
+                <p class="page-subtitle">Anonymized industry comparisons and peer-group analysis</p>
+            </header>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <span class="filter-label">Industry:</span>
+                    <select class="filter-select">
+                        <option>All Industries</option>
+                        <option>Software / SaaS</option>
+                        <option>Financial Services</option>
+                        <option>Healthcare</option>
+                        <option>Manufacturing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Role:</span>
+                    <select class="filter-select">
+                        <option>All Roles</option>
+                        <option>Account Executive</option>
+                        <option>SDR / BDR</option>
+                        <option>Enterprise Rep</option>
+                        <option>Customer Success</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Region:</span>
+                    <select class="filter-select">
+                        <option>All Regions</option>
+                        <option>North America</option>
+                        <option>EMEA</option>
+                        <option>APAC</option>
+                        <option>LATAM</option>
+                    </select>
+                </div>
+                <button class="export-btn">
+                    <span>📥</span>
+                    Export Report
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Your Percentile</div>
+                    <div class="stat-value">82nd</div>
+                    <div class="stat-change positive">
+                        ↑ +5 vs. last quarter
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Company Average</div>
+                    <div class="stat-value">67th</div>
+                    <div class="stat-change positive">
+                        ↑ +3 vs. benchmark
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Ramp Time</div>
+                    <div class="stat-value">2.1x</div>
+                    <div class="stat-change negative">
+                        ↑ Slower than peers
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value">34%</div>
+                    <div class="stat-change positive">
+                        ↑ +6% vs. med
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peer Comparison -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Peer-Group Performance Bands</h2>
+                    <span class="cosmic-badge">⚡ COSMIC</span>
+                </div>
+                <div class="peer-grid">
+                    <div class="peer-card">
+                        <div class="peer-icon">🔴</div>
+                        <div class="peer-name">Top Performers</div>
+                        <div class="peer-range">85th - 99th percentile</div>
+                    </div>
+                    <div class="peer-card">
+                        <div class="peer-icon">🟡</div>
+                        <div class="peer-name">Upper Quartile</div>
+                        <div class="peer-range">70th - 84th percentile</div>
+                    </div>
+                    <div class="peer-card">
+                        <div class="peer-icon">🟢</div>
+                        <div class="peer-name">Median / Average</div>
+                        <div class="peer-range">40th - 69th percentile</div>
+                    </div>
+                    <div class="peer-card">
+                        <div class="peer-icon">🟠</div>
+                        <div class="peer-name">Lower Quartile</div>
+                        <div class="peer-range">25th - 39th percentile</div>
+                    </div>
+                    <div class="peer-card">
+                        <div class="peer-icon">🔵</div>
+                        <div class="peer-name">Developing</div>
+                        <div class="peer-range">10th - 24th percentile</div>
+                    </div>
+                    <div class="peer-card">
+                        <div class="peer-icon">⚫</div>
+                        <div class="peer-name">New / Ramp</div>
+                        <div class="peer-range">&lt; 10th percentile</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Industry Averages -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Anonymized Industry Averages</h2>
+                </div>
+                <div class="benchmark-grid">
+                    <div class="benchmark-card">
+                        <div class="benchmark-header">
+                            <div>
+                                <div class="benchmark-title">Objection Handling</div>
+                                <div class="benchmark-subtitle">vs. industry median</div>
+                            </div>
+                            <div class="percentile-badge">82nd</div>
+                        </div>
+                        <div class="benchmark-visual">
+                            <span class="filter-label">0</span>
+                            <div class="percentile-bar">
+                                <div class="percentile-fill" style="width: 82%"></div>
+                                <div class="percentile-marker" style="left: 82%"></div>
+                            </div>
+                            <span class="filter-label">100</span>
+                        </div>
+                        <div class="benchmark-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">4.2</div>
+                                <div class="metric-label">Your Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">3.4</div>
+                                <div class="metric-label">Industry Avg</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4.8</div>
+                                <div class="metric-label">Top Quartile</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-card">
+                        <div class="benchmark-header">
+                            <div>
+                                <div class="benchmark-title">Discovery Quality</div>
+                                <div class="benchmark-subtitle">vs. industry median</div>
+                            </div>
+                            <div class="percentile-badge">67th</div>
+                        </div>
+                        <div class="benchmark-visual">
+                            <span class="filter-label">0</span>
+                            <div class="percentile-bar">
+                                <div class="percentile-fill" style="width: 67%"></div>
+                                <div class="percentile-marker" style="left: 67%"></div>
+                            </div>
+                            <span class="filter-label">100</span>
+                        </div>
+                        <div class="benchmark-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">3.8</div>
+                                <div class="metric-label">Your Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">3.2</div>
+                                <div class="metric-label">Industry Avg</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4.5</div>
+                                <div class="metric-label">Top Quartile</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-card">
+                        <div class="benchmark-header">
+                            <div>
+                                <div class="benchmark-title">Follow-Up Rigor</div>
+                                <div class="benchmark-subtitle">vs. industry median</div>
+                            </div>
+                            <div class="percentile-badge rising">91st</div>
+                        </div>
+                        <div class="benchmark-visual">
+                            <span class="filter-label">0</span>
+                            <div class="percentile-bar">
+                                <div class="percentile-fill" style="width: 91%"></div>
+                                <div class="percentile-marker" style="left: 91%"></div>
+                            </div>
+                            <span class="filter-label">100</span>
+                        </div>
+                        <div class="benchmark-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">4.7</div>
+                                <div class="metric-label">Your Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">2.9</div>
+                                <div class="metric-label">Industry Avg</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4.1</div>
+                                <div class="metric-label">Top Quartile</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benchmark-card">
+                        <div class="benchmark-header">
+                            <div>
+                                <div class="benchmark-title">Closing Effectiveness</div>
+                                <div class="benchmark-subtitle">vs. industry median</div>
+                            </div>
+                            <div class="percentile-badge">54th</div>
+                        </div>
+                        <div class="benchmark-visual">
+                            <span class="filter-label">0</span>
+                            <div class="percentile-bar">
+                                <div class="percentile-fill" style="width: 54%"></div>
+                                <div class="percentile-marker" style="left: 54%"></div>
+                            </div>
+                            <span class="filter-label">100</span>
+                        </div>
+                        <div class="benchmark-metrics">
+                            <div class="metric-item">
+                                <div class="metric-value">3.1</div>
+                                <div class="metric-label">Your Score</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">3.0</div>
+                                <div class="metric-label">Industry Avg</div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-value">4.2</div>
+                                <div class="metric-label">Top Quartile</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Role-Level Benchmarks -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Role-Level Benchmark Ranges</h2>
+                </div>
+                <div class="role-benchmarks">
+                    <div class="role-card">
+                        <div class="role-header">
+                            <div class="role-title">Account Executive</div>
+                            <div class="role-score">82</div>
+                        </div>
+                        <div class="role-bars">
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Quota Attainment</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill high" style="width: 92%"></div>
+                                </div>
+                                <span class="role-bar-value">92%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Win Rate</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill high" style="width: 78%"></div>
+                                </div>
+                                <span class="role-bar-value">78%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Deal Size</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill mid" style="width: 65%"></div>
+                                </div>
+                                <span class="role-bar-value">65%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Pipeline Gen</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill high" style="width: 85%"></div>
+                                </div>
+                                <span class="role-bar-value">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="role-card">
+                        <div class="role-header">
+                            <div class="role-title">SDR / BDR</div>
+                            <div class="role-score">71</div>
+                        </div>
+                        <div class="role-bars">
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Meetings Set</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill mid" style="width: 71%"></div>
+                                </div>
+                                <span class="role-bar-value">71%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">SQL Rate</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill mid" style="width: 68%"></div>
+                                </div>
+                                <span class="role-bar-value">68%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Response Time</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill high" style="width: 82%"></div>
+                                </div>
+                                <span class="role-bar-value">82%</span>
+                            </div>
+                            <div class="role-bar-item">
+                                <span class="role-bar-label">Conv. Rate</span>
+                                <div class="role-bar-track">
+                                    <div class="role-bar-fill low" style="width: 52%"></div>
+                                </div>
+                                <span class="role-bar-value">52%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trajectory Comparison -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Trajectory Comparisons</h2>
+                </div>
+                <div class="trajectory-section">
+                    <div class="trajectory-card">
+                        <div class="trajectory-header">
+                            <div>
+                                <div class="trajectory-title">Your 90-Day Trajectory</div>
+                                <div class="trajectory-subtitle">Performance improvement trend</div>
+                            </div>
+                            <div class="trend-badge up">+12% ↑</div>
+                        </div>
+                        <div class="trajectory-chart">
+                            <div class="chart-bar" style="height: 45%"></div>
+                            <div class="chart-bar" style="height: 52%"></div>
+                            <div class="chart-bar" style="height: 58%"></div>
+                            <div class="chart-bar" style="height: 65%"></div>
+                            <div class="chart-bar" style="height: 72%"></div>
+                            <div class="chart-bar highlight" style="height: 82%"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                            <span>Week 5</span>
+                            <span>Week 6</span>
+                        </div>
+                    </div>
+
+                    <div class="trajectory-card">
+                        <div class="trajectory-header">
+                            <div>
+                                <div class="trajectory-title">vs. Peer Average</div>
+                                <div class="trajectory-subtitle">Comparable rep trajectory baseline</div>
+                            </div>
+                            <div class="trend-badge stable">→ +2%</div>
+                        </div>
+                        <div class="trajectory-chart">
+                            <div class="chart-bar" style="height: 40%"></div>
+                            <div class="chart-bar" style="height: 45%"></div>
+                            <div class="chart-bar" style="height: 48%"></div>
+                            <div class="chart-bar" style="height: 52%"></div>
+                            <div class="chart-bar" style="height: 55%"></div>
+                            <div class="chart-bar highlight" style="height: 58%"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Week 1</span>
+                            <span>Week 2</span>
+                            <span>Week 3</span>
+                            <span>Week 4</span>
+                            <span>Week 5</span>
+                            <span>Week 6</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manager / Team Effectiveness -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Manager / Team Effectiveness Norms</h2>
+                </div>
+                <div class="manager-grid">
+                    <div class="manager-card">
+                        <div class="manager-header">
+                            <div class="manager-avatar">MJ</div>
+                            <div class="manager-info">
+                                <div class="manager-name">Manager: Sarah K.</div>
+                                <div class="manager-team">Enterprise Team A</div>
+                            </div>
+                            <div class="cosmic-badge">⚡</div>
+                        </div>
+                        <div class="manager-metrics">
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">+18%</div>
+                                <div class="manager-metric-label">Coaching Impact</div>
+                            </div>
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">4.2</div>
+                                <div class="manager-metric-label">Team NPS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="manager-card">
+                        <div class="manager-header">
+                            <div class="manager-avatar">DK</div>
+                            <div class="manager-info">
+                                <div class="manager-name">Manager: David L.</div>
+                                <div class="manager-team">Mid-Market Team B</div>
+                            </div>
+                            <div class="cosmic-badge">⚡</div>
+                        </div>
+                        <div class="manager-metrics">
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">+8%</div>
+                                <div class="manager-metric-label">Coaching Impact</div>
+                            </div>
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">3.8</div>
+                                <div class="manager-metric-label">Team NPS</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="manager-card">
+                        <div class="manager-header">
+                            <div class="manager-avatar">RP</div>
+                            <div class="manager-info">
+                                <div class="manager-name">Manager: Rachel P.</div>
+                                <div class="manager-team">SDR Team C</div>
+                            </div>
+                            <div class="cosmic-badge">⚡</div>
+                        </div>
+                        <div class="manager-metrics">
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">+24%</div>
+                                <div class="manager-metric-label">Coaching Impact</div>
+                            </div>
+                            <div class="manager-metric">
+                                <div class="manager-metric-value">4.6</div>
+                                <div class="manager-metric-label">Team NPS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Behavioral Pattern Clustering -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Behavioral Pattern Clustering</h2>
+                </div>
+                <div class="behavior-grid">
+                    <div class="behavior-card">
+                        <div class="behavior-cluster alpha">🎯</div>
+                        <div class="behavior-name">The Closer</div>
+                        <div class="behavior-desc">High follow-through, strong closing skills, methodical</div>
+                    </div>
+                    <div class="behavior-card">
+                        <div class="behavior-cluster beta">🔔</div>
+                        <div class="behavior-name">The Initiator</div>
+                        <div class="behavior-desc">High activity volume, quick response, discovery-heavy</div>
+                    </div>
+                    <div class="behavior-card">
+                        <div class="behavior-cluster gamma">🧩</div>
+                        <div class="behavior-name">The Consultant</div>
+                        <div class="behavior-desc">High discovery quality, solution-focused, longer cycles</div>
+                    </div>
+                    <div class="behavior-card">
+                        <div class="behavior-cluster alpha">⚡</div>
+                        <div class="behavior-name">The Blitz</div>
+                        <div class="behavior-desc">High velocity, quick wins, volume-driven approach</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
